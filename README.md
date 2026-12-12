@@ -13,6 +13,8 @@ mandates, BAND wiring, and quality gates — is the durable artifact.
 
 ## Status
 
+- [x] BAND deep dive (offers + limitations) — see [`docs/BAND.md`](docs/BAND.md);
+      **agents: read this first** (see [`AGENTS.md`](AGENTS.md))
 - [x] Scope documented — see [`docs/SCOPE.md`](docs/SCOPE.md)
 - [x] Plan / to-do — see [`docs/PLAN.md`](docs/PLAN.md)
 - [x] Quality gates for the agents — see [`docs/QUALITY-GATES.md`](docs/QUALITY-GATES.md)
@@ -40,7 +42,8 @@ open-weight via API is the focus, no GPU required.
 ## Repository layout (planned)
 
 ```
-docs/        SCOPE.md · PLAN.md · QUALITY-GATES.md
+AGENTS.md    mandatory read order for agents (BAND.md first)
+docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md
 mandates/    planner.md · builder.md · checker.md   (generic, no task detail)
 tools/       check_mandate.py                       (mandate genericity gate)
 agents/      BAND seat runners (planner/builder/checker/driver)

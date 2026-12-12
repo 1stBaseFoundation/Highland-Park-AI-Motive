@@ -1,5 +1,20 @@
 # Plan / to-do — Dark Factory entry
 
+## Phase 0.5 — BAND before everything (gate for all later phases)
+
+- [x] Deep dive into BAND: offers + limitations documented in `docs/BAND.md`
+      (mention routing/context loss, no orchestration, BAND executes nothing,
+      one process per key, key rotation lag, Free 2-week retention, cloud data
+      flow, version churn, path-dependent HITL).
+- [x] `AGENTS.md`: mandatory read order — `docs/BAND.md` first, before any
+      stack or documentation planning; then SCOPE → QUALITY-GATES → PLAN.
+- [x] Governing principle recorded: first-principles/minimal stack (stdlib
+      everywhere; BAND Python SDK the sole allowed external dependency, at the
+      seat boundary only; exceptions declared in `FACTORY.md`).
+- [ ] All later phases re-checked against `docs/BAND.md` limitations
+      (handoff full-context contract, one process per seat key, early room
+      export, conversational adapters cannot edit/run — seats need tool access).
+
 Decisions taken (12 Dec 2026):
 
 - **BAND wiring:** Python SDK seats (`band-sdk[langgraph]`) in-repo —
