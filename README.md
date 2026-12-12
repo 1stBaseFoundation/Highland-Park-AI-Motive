@@ -18,9 +18,11 @@ mandates, BAND wiring, and quality gates — is the durable artifact.
 - [x] Scope documented — see [`docs/SCOPE.md`](docs/SCOPE.md)
 - [x] Plan / to-do — see [`docs/PLAN.md`](docs/PLAN.md)
 - [x] Quality gates for the agents — see [`docs/QUALITY-GATES.md`](docs/QUALITY-GATES.md)
-- [ ] Factory seats, mandates, and demo app — see plan Phase 1–2
+- [x] Factory seats, mandates, and demo app implemented and tested offline —
+      see [`FACTORY.md`](FACTORY.md); live BAND room rehearsal still needs the
+      account owner's agents/room/keys (Phase 2 manual step)
 
-## How it works (target design)
+## How it works
 
 1. A **driver** (human or scripted seat) posts the job into a BAND room.
    Task-specific detail lives in that job message — never in the mandates.
@@ -37,19 +39,23 @@ mandates, BAND wiring, and quality gates — is the durable artifact.
 Seats are wired with the BAND Python SDK (`band-sdk[langgraph]`, Python 3.11+)
 and talk to a model through one OpenAI-compatible, environment-switched
 adapter (`MODEL_BASE_URL`, `MODEL_NAME`, `MODEL_API_KEY`) — any model works,
-open-weight via API is the focus, no GPU required.
+open-weight via API is the focus, no GPU required. Scripted no-model seats
+prove the wiring offline; see [`FACTORY.md`](FACTORY.md) for commands, the
+handoff markers, and the current verification status.
 
-## Repository layout (planned)
+## Repository layout
 
 ```
 AGENTS.md    mandatory read order for agents (BAND.md first)
+FACTORY.md   factory description for judges (seats, handoffs, gates, reuse)
 docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md
 mandates/    planner.md · builder.md · checker.md   (generic, no task detail)
 tools/       check_mandate.py                       (mandate genericity gate)
-agents/      BAND seat runners (planner/builder/checker/driver)
+agents/      protocol.py · seats.py · check_connections.py · run_room.py
 examples/    demo-app/ (rehearsal placeholder, not the submitted app)
 room-export/ exported BAND room (redacted — no keys, ever)
-FACTORY.md   factory description for judges
+pyproject.toml  pinned SDK (seat boundary) + dev test/coverage tools
+agent_config.example.yaml  config template (real agent_config.yaml is gitignored)
 ```
 
 ## Secrets — never commit

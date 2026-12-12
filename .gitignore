@@ -17,6 +17,7 @@ uv.lock.tmp
 .ruff_cache/
 coverage/
 htmlcov/
+.coverage
 *.egg-info/
 
 # Node (if a seat or the app goes TypeScript)
@@ -35,3 +36,6 @@ Thumbs.db
 
 # Raw BAND room dumps may contain pasted secrets — commit only the redacted export
 room-export/raw/
+
+# Rehearsal demo local data
+examples/demo-app/data/

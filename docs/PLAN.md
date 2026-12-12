@@ -11,7 +11,7 @@
 - [x] Governing principle recorded: first-principles/minimal stack (stdlib
       everywhere; BAND Python SDK the sole allowed external dependency, at the
       seat boundary only; exceptions declared in `FACTORY.md`).
-- [ ] All later phases re-checked against `docs/BAND.md` limitations
+- [x] All later phases re-checked against `docs/BAND.md` limitations
       (handoff full-context contract, one process per seat key, early room
       export, conversational adapters cannot edit/run — seats need tool access).
 
@@ -41,19 +41,19 @@ Decisions taken (12 Dec 2026):
 
 ## Phase 1 — Mandates & genericity gate (before kick-off)
 
-- [ ] `mandates/planner.md`, `mandates/builder.md`, `mandates/checker.md` —
+- [x] `mandates/planner.md`, `mandates/builder.md`, `mandates/checker.md` —
       generic standing instructions with exactly these sections:
       `## Owns`, `## Picks up work`, `## Passes work on`, `## Says no when`.
       No endpoint paths, field names, error codes, superlatives, project or
       task names — those belong in the job message.
-- [ ] Bake the quality gates into the mandates, esp. the checker's:
+- [x] Bake the quality gates into the mandates, esp. the checker's:
       checker re-runs tests + Gate 1/2 itself and reports **blocked** on any
       failure; builder fixes; planner does not hand off a stage whose gate is
       red (see `docs/QUALITY-GATES.md`).
-- [ ] `tools/check_mandate.py` — stdlib-only checker (missing sections,
+- [x] `tools/check_mandate.py` — stdlib-only checker (missing sections,
       endpoint paths, HTTP status codes, code-formatted field names,
       superlatives; exit 1 on findings). Gate: 0 findings on all mandates.
-- [ ] `FACTORY.md` skeleton: seats, handoffs, models, gates, reuse statement.
+- [x] `FACTORY.md` skeleton: seats, handoffs, models, gates, reuse statement.
 
 ## Phase 2 — BAND seats & demo rehearsal (before kick-off)
 
@@ -61,27 +61,34 @@ Decisions taken (12 Dec 2026):
       Builder / Checker (+ Driver) agents in the web app; create the room;
       copy IDs/keys into a local `agent_config.yaml` (gitignored) and the room
       ID from the URL. Keys are shown once — regenerate if lost.
-- [ ] `agents/seats.py` — scripted no-model seats first (per the official
-      three-agent tutorial): mention-routed handoffs, mentor the room wiring
-      before any model is added. `uv` venv, Python 3.11+.
-- [ ] `agents/check_connections.py` — every seat connects `running=True`;
+- [x] `agents/seats.py` — scripted no-model seats first (per the official
+      three-agent tutorial): mention-routed handoffs, wired before any model
+      is added. `uv` venv, Python 3.11+.
+- [x] `agents/check_connections.py` — every seat connects `running=True`;
       unknown seat name fails loudly (exit 1).
-- [ ] `agents/run_room.py` — one scripted job Driver → Planner → Builder →
+- [x] `agents/run_room.py` — one scripted job Driver → Planner → Builder →
       Checker → Driver, exit 0 only on the checker's pass.
-- [ ] Swap scripted replies for the env-switched model adapter (same room
+- [x] Swap scripted replies for the env-switched model adapter (same room
       tools, same handoff protocol); keep scripted mode as the offline smoke.
+      (Model seats are conversational; a coding runtime/tool wrapper is still
+      required for live builder/checker execution — see Phase 3.)
 - [ ] `examples/demo-app/` — invented placeholder service with a `Dockerfile`;
       builds and runs with no network (`docker build` + run `--network none`
       smoke test). Rehearsal only — not the submitted app.
+      [Service, tests, and Dockerfile implemented; local smoke passed.
+      Docker build unverified — Docker is not installed on this machine.]
 
 ## Phase 3 — Quality automation (the key to automation)
 
 - [ ] Wire Gate 1 (static) + Gate 2 (regression, then diff coverage) into the
       checker's mandate as pass/fail commands with exit codes; **blocked**
       is a first-class result the planner must route on, not a comment.
+      [Mandate/model-instruction wiring done; live execution needs the
+      builder/checker coding runtime or tool wrapper.]
 - [ ] Sonar syntax sweep on changed files (floating promises S6544,
       shadowed globals S2137, `Number.parseInt` S7773, strict equality,
       unused vars/imports) — zero new findings; no blanket suppressions.
+      [Sweep commands documented; no JS/TS in the repo yet.]
 - [ ] Gate 3 proof-log discipline for human-visible behaviour: instrument,
       hand off the exact expected lines + grep string, user confirms, logs
       removed only on user say-so, and the grep must be empty before commit.

@@ -1,0 +1,22 @@
+# Copy this file to agent_config.yaml (gitignored) and fill in values from
+# app.band.ai. Keys are shown once at agent creation — regenerate if lost.
+# Never commit the filled-in file.
+
+planner:
+  agent_id: "00000000-0000-0000-0000-000000000001"
+  api_key: "replace-me"
+
+builder:
+  agent_id: "00000000-0000-0000-0000-000000000002"
+  api_key: "replace-me"
+
+checker:
+  agent_id: "00000000-0000-0000-0000-000000000003"
+  api_key: "replace-me"
+
+driver:
+  agent_id: "00000000-0000-0000-0000-000000000004"
+  api_key: "replace-me"
+
+room:
+  room_id: "replace-me"

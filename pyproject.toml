@@ -1,0 +1,30 @@
+[project]
+name = "highland-park-ai-motive"
+version = "0.1.0"
+description = "A BAND-powered multi-agent dark factory for the Starfield Labs Dark Factory Hackathon"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+# The BAND Python SDK is the only external dependency, and only at the seat
+# boundary (see AGENTS.md and FACTORY.md). Everything else is standard library.
+seat = ["band-sdk[langgraph]==9.3.0"]
+dev = ["pytest>=8", "coverage>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "examples/demo-app/tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["tools", "agents", "examples/demo_app"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
