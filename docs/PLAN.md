@@ -1,6 +1,6 @@
 # Plan / progress — Dark Factory entry (Exposure track)
 
-Last updated: 14 Dec 2026 (kick-off day). Authoritative sources:
+Last updated: 15 Dec 2026. Authoritative sources:
 `docs/BAND.md`, `docs/SCOPE.md`, `docs/QUALITY-GATES.md`, and the official
 kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
 
@@ -18,18 +18,23 @@ kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
   code written to the shipped tests, mandates naming track detail.
 - **Deadline:** Mon 21 Dec 2026, 18:00 CET. Video must show the room working.
 
-## Factory design (locked 14 Dec 2026)
+## Factory design (locked 14–15 Dec 2026)
 
-Four BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
+Five BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
 (1,000 requests/day account). Mandates in `mandates/` (genericity checker:
-0 findings). Every mandate carries the full responsibility matrix.
+0 findings). Every mandate carries the full responsibility matrix, quoted
+seat handles, and closure discipline (terminal status messages, duplicate
+suppression). Consultants each keep a write-exclusive, append-only
+`lookback/<seat>.md` history (document-before-sharing; Coder read-only) as
+the dispute record.
 
 | Seat | Model | Owns |
 |---|---|---|
 | Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report |
 | Coordinator | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Per-round exists-check, stage checklist, next steps, progress record |
-| Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence on algorithmic paths |
+| Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s) |
 | DevOps | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Quality gates (static, tests it writes, isolated sandbox, harness verdicts), cleanup, refactors, 300-line file limit, modularity |
+| Timekeeper | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Activity record, pending-handoff ages judged on last-three lookback context, capped chases (30/60m) and one contextual escalation; hourly local routine tick |
 
 Decision rules: Coder follows consultant recommendations by default or
 records a reason in-room. One consult round per question. DevOps PASS needs
@@ -41,9 +46,10 @@ summary. In the submitted run no seat asks the human anything after dispatch.
 ### Done
 
 - [x] Repo, scope/plan/gates docs, BAND deep dive as mandatory first read.
-- [x] Four generic mandates recorded (`coordinator`, `accountant`, `devops`,
-      `coder`) with Harness/Model/Effort headers; `tools/check_mandate.py`
-      reports 0 findings.
+- [x] Five generic mandates recorded (`coordinator`, `accountant`, `devops`,
+      `coder`, `timekeeper`) with Harness/Model/Effort headers, quoted seat
+      handles, responsibility matrix, lookback and closure-discipline
+      sections; `tools/check_mandate.py` reports 0 findings.
 - [x] Quality gates adapted into the DevOps mandate
       (`docs/QUALITY-GATES.md` remains the dev-side reference).
 - [x] OpenCode 1.19.6 installed; OpenRouter provider connected; model
@@ -60,34 +66,65 @@ summary. In the submitted run no seat asks the human anything after dispatch.
 - [x] Result repository prepared at `K:\band-work\result` (init commit with
       mandates, secrets-first `.gitignore`, README skeleton); `K:\band-work\checks`
       created for harness outputs.
+- [x] Five BAND Desktop seats created (OpenCode, explicit models, toy-result
+      working directory for rehearsal), `@handle` exchanges verified;
+      capability probe passed (Coder create/compile/run/commit, DevOps
+      independent PASS verdict).
+- [x] Probe 2 passed after fixes: lookback dispute resolution, Exa-backed
+      Accountant costing with citations, silent Timekeeper ticks, loop-breaker
+      closure discipline (mutual closure ping-pong eliminated), bounded
+      tick-evidence gathering.
+- [x] All three repos pushed: dev, private toy rehearsal, public submission
+      (`Highland-Park-AI-Motive-Submission`).
 
 ### Blocked / next, in order
-- [ ] BAND Desktop: create/replace seats as Coordinator, Accountant, DevOps,
-      Coder (OpenCode runtime, explicit per-seat model — never “follow
-      default”, no OpenCode default model is configured), absolute
-      result-repo working directory, permissions allowing edits/commands
-      unattended, runtime check green, `@handle` ping-pong between seats.
-- [ ] Fresh result repository (separate from this dev repo and the kickoff
-      kit), git identity configured, empty at start.
-- [ ] Toy rehearsal end-to-end with the final seats: reviewer-equivalent
-      (DevOps) runs harness checks, revision posted in room, `room.json`
-      downloaded, `harness check` clean. Record bench metrics (claimed
-      stage, wall time, requests per seat, catches) for `FACTORY.md`.
-- [ ] Submitted run: fresh room + fresh result repo, seat memory empty.
-      Dispatch per stage with the complete spec; open each spec only at its
-      stage; freeze each folder once the next spec opens; final isolated
-      (`--mode isolated`) harness run per stage by DevOps.
+- [ ] Toy stages 1–4 in a fresh room with final mandates pasted into seat
+      Instructions: DevOps runs harness checks per stage, revision posted in
+      room, `room.json` downloaded, `harness check` clean. Record bench
+      metrics (claimed stage, wall time, requests per seat, catches) for
+      the submission `FACTORY.md`.
+- [ ] Submitted run: fresh room (result repo already prepared/pushed,
+      seat memory empty), seat working directories switched to
+      `K:\band-work\result`, hourly tick routine re-pointed and disabled
+      after the final report. Dispatch per stage with the complete spec;
+      open each spec only at its stage; freeze each folder once the next
+      spec opens; final isolated (`--mode isolated`) harness run per stage
+      by DevOps.
 - [ ] Submission: `harness check` from a fresh clone, `harness run --all
       --mode isolated`, follow each `RUN.md`, download full-session
-      `room.json` unchanged (scan for credentials first), write `README.md`
-      + `FACTORY.md` (design, measured costs/time, failure handling), record
-      video showing the room, submit before 21 Dec 18:00 CET.
+      `room.json` unchanged (scan for credentials first), complete
+      `README.md` + `FACTORY.md` (design, measured costs/time, failure
+      handling — OpenCode usage reported manually, `harness usage` covers
+      Claude/Codex logs only), record video showing the room, presentation
+      PDF, submit before 21 Dec 18:00 CET.
+
+## Scope fit check (15 Dec 2026)
+
+Prize pool verified against `docs/SCOPE.md`: BAND $750/$500/$250 plus
+Starfield $1,000/$600/$400 = $3,500 total. Rubric mapping:
+
+| Criterion | Weight | Our evidence / gap |
+|---|---|---|
+| Factory | 25% | Generic mandates (checker 0, quoted handles, no track vocab); reusable via submission `FACTORY.md` (still to complete) incl. measured costs/time from lookbacks + Timekeeper summaries; catches/recovery shown in toy (501 baseline → claimed stages, loop-breaker fix) |
+| Exposure score | 30% | Held quarters per stage folder; stages 3–4 = 70% of this criterion. Gap: no stage built yet; sample-quarter tuning belongs in toy/practice, never by writing to shipped tests |
+| Agent Teamwork | 25% | Distributed work across 5 seats, DevOps rejections change code, lookback disputes quoted, unbroken git history, no steering after dispatch. Gap: delivery-time span starts at submitted room creation — create it only when ready to dispatch stage 1 |
+| App | 20% | Stage-2 dashboard states + maintainable code (DevOps 300-line/SRP gates). Gap: no service exists until toy/submitted runs |
+
+Gates: (1) five Desktop seat identities + named mandates with
+Harness/Model lines — ready; (2) reciprocal `@handle` exchange in submitted
+room log — must occur in the fresh submitted room; (3) `stage-1/` clean-
+container start via `RUN.md` — pending first build; (4) generic mandates +
+spec-built code — checker clean, dispatch discipline holds the line.
 
 ## Risks
 
-- Docker absence blocks every container gate and harness run until fixed.
-- Free-model behaviour is unproven at task scale; the toy bench decides
-  whether mandates or scope need adjustment before the submitted run.
+- Free-model behaviour at task scale is still only probe-proven (Ultra turns
+  observed at 6–7 minutes; a silent Timekeeper tick once cost 32 tool calls,
+  now bounded by the tail-reads rule). The toy stages decide whether
+  mandates or scope need adjustment before the submitted run.
+- Hourly tick latency: a provider-dead seat is detected within ~1 hour by
+  design; acceptable, but a stage that stalls repeatedly may justify
+  30-minute ticks.
 - Stage discipline is scored: overshoot folder, editing a frozen folder, or
   opening a later spec early all cost Factory/Teamwork points (guide rules).
 - Room log is public evidence: no steering mid-run, no secrets, no history

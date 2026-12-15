@@ -1,74 +1,81 @@
 # Highland Park AI Motive — Dark Factory
 
-A multi-agent "dark factory" built for the
-[Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon)
-(Starfield Labs × BAND, 14–21 Dec 2026): at least three coding-agent seats
-(planner, builder, checker) that plan, hand off, and check each other's work
-through [BAND](https://www.band.ai/), and hand over a finished app with no
-human steering during the submitted run.
+A five-seat BAND Desktop dark factory built for the
+[Starfield Labs × BAND Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon)
+(14–21 Dec 2026). The band — **Coder** (lead implementer), **Coordinator**
+(planning/progress), **Accountant** (costing + web research), **DevOps**
+(verification/tests), and **Timekeeper** (activity watchdog) — plans, hands
+off, and independently checks its own work in a BAND room, then builds the
+**Exposure** service (fleet software vs security advisories, daily patch
+plan) with no human steering during the submitted run.
 
-Project name, task, and demo app are placeholders until the secret hackathon
-task is revealed (~2 days before kick-off). The factory itself — generic seat
-mandates, BAND wiring, and quality gates — is the durable artifact.
+All seats run the OpenCode runtime in BAND Desktop on free OpenRouter
+Nemotron models (Ultra for Coordinator/Accountant/DevOps/Timekeeper, 3.5
+Super VL for Coder). Every mandate is generic — task detail lives only in
+the dispatched spec — and every seat carries the full responsibility matrix
+plus a write-exclusive, append-only lookback history as the dispute record.
 
-## Status
+## Repositories
 
-- [x] BAND deep dive (offers + limitations) — see [`docs/BAND.md`](docs/BAND.md);
-      **agents: read this first** (see [`AGENTS.md`](AGENTS.md))
-- [x] Scope documented — see [`docs/SCOPE.md`](docs/SCOPE.md)
-- [x] Plan / to-do — see [`docs/PLAN.md`](docs/PLAN.md)
-- [x] Quality gates for the agents — see [`docs/QUALITY-GATES.md`](docs/QUALITY-GATES.md)
-- [x] Factory seats, mandates, and demo app implemented and tested offline —
-      see [`FACTORY.md`](FACTORY.md); live BAND room rehearsal still needs the
-      account owner's agents/room/keys (Phase 2 manual step)
+| Repo | What it is |
+|---|---|
+| [Highland-Park-AI-Motive](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive) | This dev repo: factory design, mandates master copies, docs, offline tests |
+| [Highland-Park-AI-Motive-Submission](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive-Submission) | **The submitted repo** (public): mandates, room log, `stage-1/`…`stage-4/` built by the band |
+| [Highland-Park-AI-Motive-Toy](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive-Toy) | Private unscored toy rehearsal repo |
+
+## Status (15 Dec 2026)
+
+- [x] BAND mechanics documented (`docs/BAND.md` — read first, see `AGENTS.md`)
+- [x] Scope, scoring, gates, kick-off facts (`docs/SCOPE.md`, `docs/PLAN.md`)
+- [x] Five generic mandates + responsibility matrix + lookback system;
+      genericity checker at 0 findings
+- [x] Docker running; event harness environment built (WSL2); compose smoke OK
+- [x] Five Desktop seats created and probed: capability probe, dispute
+      resolution, Exa-backed costing, silent ticks, loop-breaker closure
+- [ ] Toy stages 1–4 rehearsal and `harness check` clean on the toy repo
+- [ ] Submitted run: fresh room, Exposure stages dispatched in order
+- [ ] Submission package: `room.json`, `usage.json`, video, presentation
+      before **21 Dec 18:00 CET**
+
+Scoring: Factory 25% · Exposure score 30% · Agent Teamwork 25% · App 20%.
+Prizes: $3,500 pool (BAND $750/$500/$250; Starfield $1,000/$600/$400).
+Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
 
 ## How it works
 
-1. A **driver** (human or scripted seat) posts the job into a BAND room.
-   Task-specific detail lives in that job message — never in the mandates.
-2. The **planner** seat turns the job into ordered stages with a test per stage
-   and hands each stage to the builder.
-3. The **builder** seat implements the stage and hands it to the checker with
-   the commands it ran as evidence.
-4. The **checker** seat re-runs the tests and the quality gates itself
-   (see `docs/QUALITY-GATES.md`); it does not trust the builder's summary.
-   Failures go back to the builder/planner; a pass closes the stage.
-5. The finished service must build and run from a clean container with no
-   outbound network, and the BAND room recording is part of the submission.
+1. The driver dispatches one stage spec into the room, mentioning only the
+   **Coder** (lead). Nothing goes to the band between dispatches.
+2. **Coordinator** checks what exists and issues the stage checklist;
+   **Accountant** prices genuine forks (with bench or Exa-researched
+   evidence); **DevOps** writes tests, runs the isolated prototype and the
+   event harness, and verdicts PASS/BLOCKED on evidence it produced itself.
+3. **Timekeeper** (hourly local routine tick) chases stalled handoffs and
+   records activity/waiting times; consultants document decisions in their
+   own lookback files before sharing them.
+4. Each stage folder is a complete clean-container service (`Dockerfile` +
+   `RUN.md`), claimed only when its cumulative harness suites pass — and
+   frozen once the next spec opens.
 
-Seats are wired with the BAND Python SDK (`band-sdk[langgraph]`, Python 3.11+)
-and talk to a model through one OpenAI-compatible, environment-switched
-adapter (`MODEL_BASE_URL`, `MODEL_NAME`, `MODEL_API_KEY`) — any model works,
-open-weight via API is the focus, no GPU required. Scripted no-model seats
-prove the wiring offline; see [`FACTORY.md`](FACTORY.md) for commands, the
-handoff markers, and the current verification status.
+Offline, without BAND: mandate checker, SDK rehearsal seats, and the demo
+service run locally (`python tools/check_mandate.py mandates/`,
+`.venv\Scripts\python.exe -m pytest -q`). See [`FACTORY.md`](FACTORY.md).
 
-## Repository layout
+## Repository layout (this repo)
 
 ```
 AGENTS.md    mandatory read order for agents (BAND.md first)
-FACTORY.md   factory description for judges (seats, handoffs, gates, reuse)
-docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md
-mandates/    planner.md · builder.md · checker.md   (generic, no task detail)
-tools/       check_mandate.py                       (mandate genericity gate)
-agents/      protocol.py · seats.py · check_connections.py · run_room.py
+FACTORY.md   factory description (seats, handoffs, gates, reuse, costs)
+docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TOY-DISPATCH.md · TIMEKEEPER-ROUTINE.md
+mandates/    coordinator · accountant · devops · coder · timekeeper (generic, task detail excluded)
+tools/       check_mandate.py (mandate genericity gate)
+agents/      legacy SDK rehearsal seats (offline only; submitted seats are Desktop-owned)
 examples/    demo-app/ (rehearsal placeholder, not the submitted app)
-room-export/ exported BAND room (redacted — no keys, ever)
-pyproject.toml  pinned SDK (seat boundary) + dev test/coverage tools
-agent_config.example.yaml  config template (real agent_config.yaml is gitignored)
+docker-compose.yaml  local demo smoke stack (see docs/DOCKER.md)
+pyproject.toml       pinned SDK (seat boundary) + dev test/coverage tools
 ```
 
 ## Secrets — never commit
 
-`agent_config.yaml` (BAND agent IDs/API keys) and `.env` files are gitignored.
-Configuration comes from environment variables only. A judge must be able to
-clone this repo without a BAND account or any credential.
-
-## Key dates (UTC)
-
-- ~12 Dec 2026 — secret task revealed
-- 14 Dec 17:00 — kick-off Q&A; stages, tests, scoring weights shared
-- 21 Dec 17:00 — registration and submissions close
-
-Full rules, scoring, prizes ($3,500 pool), and disqualifiers:
-[`docs/SCOPE.md`](docs/SCOPE.md).
+`agent_config.yaml`, `.env*`, and provider keys are gitignored/local only.
+A judge must be able to clone the submission repo without a BAND account
+or any credential.
