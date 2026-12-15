@@ -149,6 +149,9 @@ access. (Memories are Enterprise-only; skip on Free.)
   room satisfies the event's "in BAND Desktop" wording for prize eligibility,
   or Desktop-owned runtimes are required. Keep mandates portable between the
   two until answered.
+  **Answered 14 Dec 2026 (participant guide): Desktop-configured seats are
+  required for eligibility; SDK seats are rehearsal only. See the kick-off
+  addendum in `docs/SCOPE.md`.**
 
 ## Key references
 

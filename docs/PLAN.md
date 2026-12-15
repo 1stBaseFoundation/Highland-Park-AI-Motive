@@ -1,122 +1,94 @@
-# Plan / to-do — Dark Factory entry
+# Plan / progress — Dark Factory entry (Exposure track)
 
-## Phase 0.5 — BAND before everything (gate for all later phases)
+Last updated: 14 Dec 2026 (kick-off day). Authoritative sources:
+`docs/BAND.md`, `docs/SCOPE.md`, `docs/QUALITY-GATES.md`, and the official
+kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
 
-- [x] Deep dive into BAND: offers + limitations documented in `docs/BAND.md`
-      (mention routing/context loss, no orchestration, BAND executes nothing,
-      one process per key, key rotation lag, Free 2-week retention, cloud data
-      flow, version churn, path-dependent HITL).
-- [x] `AGENTS.md`: mandatory read order — `docs/BAND.md` first, before any
-      stack or documentation planning; then SCOPE → QUALITY-GATES → PLAN.
-- [x] Governing principle recorded: first-principles/minimal stack (stdlib
-      everywhere; BAND Python SDK the sole allowed external dependency, at the
-      seat boundary only; exceptions declared in `FACTORY.md`).
-- [x] All later phases re-checked against `docs/BAND.md` limitations
-      (handoff full-context contract, one process per seat key, early room
-      export, conversational adapters cannot edit/run — seats need tool access).
+## Settled at kick-off (supersedes earlier open questions)
 
-Decisions taken (12 Dec 2026):
+- **Task: Exposure** — backend tracking fleet software, advisory exposure,
+  and the daily patch plan. Four stages, all released at kick-off; work in
+  order, folder per stage, each folder cumulative and standalone.
+- **Seats run in BAND Desktop** — at least three distinct coding-agent seats
+  configured in Desktop (gate 1). The in-repo Python SDK seats are legacy
+  offline rehearsal only and cannot be the submitted seats.
+- **Scoring:** Factory 25% · Exposure score 30% · Agent Teamwork 25% ·
+  App 20%. Tie-break: faster delivery from the room log.
+- **Disqualifiers:** hand-built code (code must come from the Desktop room),
+  code written to the shipped tests, mandates naming track detail.
+- **Deadline:** Mon 21 Dec 2026, 18:00 CET. Video must show the room working.
 
-- **BAND wiring:** Python SDK seats (`band-sdk[langgraph]`) in-repo —
-  planner / builder / checker (+ scripted driver for rehearsals).
-- **Models:** one OpenAI-compatible adapter switched purely by environment
-  (`MODEL_BASE_URL`, `MODEL_NAME`, `MODEL_API_KEY`). Open-weight via API is
-  the target; local (Ollama/vLLM) must work by changing env only.
-- **Demo app:** invent a placeholder now to prove the pipeline end-to-end;
-  it lives in `examples/demo-app/` and is expected to be replaced by the real
-  submitted app once the secret task is known. Mandates must never reference it.
-- **Quality gates:** the factory's checker seat runs the three existing
-  quality gates (see `docs/QUALITY-GATES.md`) — they are the automation's
-  acceptance mechanism, not an afterthought.
+## Factory design (locked 14 Dec 2026)
 
-## Phase 0 — Repo & documentation
+Four BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
+(1,000 requests/day account). Mandates in `mandates/` (genericity checker:
+0 findings). Every mandate carries the full responsibility matrix.
 
-- [x] Clone `1stBaseFoundation/Highland-Park-AI-Motive` (was empty) into the
-      working directory.
-- [x] `README.md`, `.gitignore` (secrets first: `agent_config.yaml`, `.env*`).
-- [x] `docs/SCOPE.md` — hackathon scope (challenge, scoring, submission,
-      disqualifiers, dates).
-- [x] `docs/PLAN.md` (this file) and `docs/QUALITY-GATES.md`.
-- [x] Initial commit + push.
+| Seat | Model | Owns |
+|---|---|---|
+| Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report |
+| Coordinator | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Per-round exists-check, stage checklist, next steps, progress record |
+| Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence on algorithmic paths |
+| DevOps | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Quality gates (static, tests it writes, isolated sandbox, harness verdicts), cleanup, refactors, 300-line file limit, modularity |
 
-## Phase 1 — Mandates & genericity gate (before kick-off)
+Decision rules: Coder follows consultant recommendations by default or
+records a reason in-room. One consult round per question. DevOps PASS needs
+the isolated harness run of the committed revision, never another seat’s
+summary. In the submitted run no seat asks the human anything after dispatch.
 
-- [x] `mandates/planner.md`, `mandates/builder.md`, `mandates/checker.md` —
-      generic standing instructions with exactly these sections:
-      `## Owns`, `## Picks up work`, `## Passes work on`, `## Says no when`.
-      No endpoint paths, field names, error codes, superlatives, project or
-      task names — those belong in the job message.
-- [x] Bake the quality gates into the mandates, esp. the checker's:
-      checker re-runs tests + Gate 1/2 itself and reports **blocked** on any
-      failure; builder fixes; planner does not hand off a stage whose gate is
-      red (see `docs/QUALITY-GATES.md`).
-- [x] `tools/check_mandate.py` — stdlib-only checker (missing sections,
-      endpoint paths, HTTP status codes, code-formatted field names,
-      superlatives; exit 1 on findings). Gate: 0 findings on all mandates.
-- [x] `FACTORY.md` skeleton: seats, handoffs, models, gates, reuse statement.
+## Progress
 
-## Phase 2 — BAND seats & demo rehearsal (before kick-off)
+### Done
 
-- [ ] Manual (account owner): BAND account at app.band.ai; create Planner /
-      Builder / Checker (+ Driver) agents in the web app; create the room;
-      copy IDs/keys into a local `agent_config.yaml` (gitignored) and the room
-      ID from the URL. Keys are shown once — regenerate if lost.
-- [x] `agents/seats.py` — scripted no-model seats first (per the official
-      three-agent tutorial): mention-routed handoffs, wired before any model
-      is added. `uv` venv, Python 3.11+.
-- [x] `agents/check_connections.py` — every seat connects `running=True`;
-      unknown seat name fails loudly (exit 1).
-- [x] `agents/run_room.py` — one scripted job Driver → Planner → Builder →
-      Checker → Driver, exit 0 only on the checker's pass.
-- [x] Swap scripted replies for the env-switched model adapter (same room
-      tools, same handoff protocol); keep scripted mode as the offline smoke.
-      (Model seats are conversational; a coding runtime/tool wrapper is still
-      required for live builder/checker execution — see Phase 3.)
-- [ ] `examples/demo-app/` — invented placeholder service with a `Dockerfile`;
-      builds and runs with no network (`docker build` + run `--network none`
-      smoke test). Rehearsal only — not the submitted app.
-      [Service, tests, and Dockerfile implemented; local smoke passed.
-      Docker build unverified — Docker is not installed on this machine.]
+- [x] Repo, scope/plan/gates docs, BAND deep dive as mandatory first read.
+- [x] Four generic mandates recorded (`coordinator`, `accountant`, `devops`,
+      `coder`) with Harness/Model/Effort headers; `tools/check_mandate.py`
+      reports 0 findings.
+- [x] Quality gates adapted into the DevOps mandate
+      (`docs/QUALITY-GATES.md` remains the dev-side reference).
+- [x] OpenCode 1.19.6 installed; OpenRouter provider connected; model
+      selection verified live in the TUI (Nemotron 3 Ultra free responding).
+- [x] BAND Desktop test room created; a seat replied to an `@handle` message.
+- [x] Docker Compose + setup doc added (`docker-compose.yaml`, `docs/DOCKER.md`);
+      demo service container definition already present and network-free.
+- [x] Docker Desktop installed and running (daemon verified); compose smoke
+      passed (`/health` OK), then torn down.
+- [x] Kickoff kit cloned at `K:\starfield-buildathon-2026`; harness env built
+      in WSL2 Ubuntu (Python 3.12 venv, requirements, Playwright Chromium);
+      `harness check` on the skeleton result repo reports only the expected
+      missing FACTORY.md / stage-1 / room.json.
+- [x] Result repository prepared at `K:\band-work\result` (init commit with
+      mandates, secrets-first `.gitignore`, README skeleton); `K:\band-work\checks`
+      created for harness outputs.
 
-## Phase 3 — Quality automation (the key to automation)
+### Blocked / next, in order
+- [ ] BAND Desktop: create/replace seats as Coordinator, Accountant, DevOps,
+      Coder (OpenCode runtime, explicit per-seat model — never “follow
+      default”, no OpenCode default model is configured), absolute
+      result-repo working directory, permissions allowing edits/commands
+      unattended, runtime check green, `@handle` ping-pong between seats.
+- [ ] Fresh result repository (separate from this dev repo and the kickoff
+      kit), git identity configured, empty at start.
+- [ ] Toy rehearsal end-to-end with the final seats: reviewer-equivalent
+      (DevOps) runs harness checks, revision posted in room, `room.json`
+      downloaded, `harness check` clean. Record bench metrics (claimed
+      stage, wall time, requests per seat, catches) for `FACTORY.md`.
+- [ ] Submitted run: fresh room + fresh result repo, seat memory empty.
+      Dispatch per stage with the complete spec; open each spec only at its
+      stage; freeze each folder once the next spec opens; final isolated
+      (`--mode isolated`) harness run per stage by DevOps.
+- [ ] Submission: `harness check` from a fresh clone, `harness run --all
+      --mode isolated`, follow each `RUN.md`, download full-session
+      `room.json` unchanged (scan for credentials first), write `README.md`
+      + `FACTORY.md` (design, measured costs/time, failure handling), record
+      video showing the room, submit before 21 Dec 18:00 CET.
 
-- [ ] Wire Gate 1 (static) + Gate 2 (regression, then diff coverage) into the
-      checker's mandate as pass/fail commands with exit codes; **blocked**
-      is a first-class result the planner must route on, not a comment.
-      [Mandate/model-instruction wiring done; live execution needs the
-      builder/checker coding runtime or tool wrapper.]
-- [ ] Sonar syntax sweep on changed files (floating promises S6544,
-      shadowed globals S2137, `Number.parseInt` S7773, strict equality,
-      unused vars/imports) — zero new findings; no blanket suppressions.
-      [Sweep commands documented; no JS/TS in the repo yet.]
-- [ ] Gate 3 proof-log discipline for human-visible behaviour: instrument,
-      hand off the exact expected lines + grep string, user confirms, logs
-      removed only on user say-so, and the grep must be empty before commit.
-- [ ] Factory-specific gates alongside the three: mandate checker clean,
-      clean-container/offline start, secrets never in git (`.gitignore` +
-      pre-push scan of the public repo).
+## Risks
 
-## Phase 4 — Task week (14–21 Dec)
-
-- [ ] On task reveal (~12 Dec) and kick-off (14 Dec 17:00 UTC): record stages,
-      tests, scoring weights in `docs/` (task detail stays out of mandates).
-- [ ] Confirm with organisers whether SDK-driven rooms satisfy the
-      BAND Desktop requirement; if not, add Desktop seats sharing the same
-      mandates before the submitted run.
-- [ ] Paste the job into the room; run hands-off. No steering during the run.
-- [ ] Produce the real app/service; stages → tests evidence in the room.
-- [ ] Redacted room export → `room-export/`; ≤5 min video **with the room
-      recording**; PDF presentation; final `FACTORY.md`.
-- [ ] Pre-submit sweep: mandate checker 0 findings, offline container smoke,
-      fresh-clone-without-BAND test, no secrets in history.
-- [ ] Submit on Starfield Labs **before 21 Dec 17:00 UTC**.
-      Manual steps: registration, BAND account/agents (Phase 2), recording,
-      PDF, final submit click.
-
-## Open risks / unknowns
-
-- Secret task, stages, tests, weights unknown until reveal/kick-off — demo
-  app may be discarded; keep it isolated in `examples/`.
-- SDK seats vs BAND Desktop eligibility (see Phase 4 confirmation step).
-- Keeping the submitted run hands-off: any mid-run human fix invalidates the
-  "dark" claim — rehearsals exist to shake out steering needs beforehand.
+- Docker absence blocks every container gate and harness run until fixed.
+- Free-model behaviour is unproven at task scale; the toy bench decides
+  whether mandates or scope need adjustment before the submitted run.
+- Stage discipline is scored: overshoot folder, editing a frozen folder, or
+  opening a later spec early all cost Factory/Teamwork points (guide rules).
+- Room log is public evidence: no steering mid-run, no secrets, no history
+  rewriting (no amend/rebase/squash of band commits).

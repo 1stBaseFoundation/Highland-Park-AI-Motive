@@ -112,3 +112,31 @@ readiness checks → connect models, set up ≥3 seats.
   https://starfieldlabs.ai/ai-tutorials/write-agent-mandate-ai-hackathon-team
 - BAND Hacker Guide: https://www.band.ai/hacker-guide
 - Mentors/judges include Ofer Mendelevitch, Head of Developer Relations at BAND.
+
+## Kick-off addendum (14 Dec 2026)
+
+Source: `band-ai/starfield-buildathon-2026` participant guide (authoritative;
+supersedes the open questions above).
+
+- **Task: Exposure** — fleet software vs published advisories, daily patch
+  plan under maintenance slots. Four cumulative stages, all released at
+  kick-off; one complete folder per stage (`stage-1/` … `stage-4/`), each
+  with its own `Dockerfile` + `RUN.md`. A folder claims its stage only if it
+  passes ≥50% of every suite up to its number and does **not** pass the whole
+  next suite. `stage-1/` must exist and start clean (entry gate).
+- **Scoring:** Factory 25% · Exposure score 30% (held simulated quarters;
+  stages 3–4 weigh 70% of it) · Agent Teamwork 25% · App 20%. Faster delivery
+  (room-log span) breaks ties.
+- **Seats in BAND Desktop are required** (≥3 distinct configured identities,
+  mandate file per seat named after it, `Harness:`/`Model:` header lines).
+  SDK-only seats do not satisfy eligibility. Gate 2 needs reciprocal
+  `@handle` exchange between seats in the room log.
+- **Disqualifiers:** hand-built code (submitted code must come from the room
+  collaboration), code written to the shipped tests (3–9% of checks ship;
+  build to the spec), mandates naming track detail (endpoints, fields, error
+  codes — scanned against the track vocabulary).
+- **Submitted repo layout:** `README.md`, `FACTORY.md`, `mandates/`,
+  `room.json` (full-session download, unedited), `usage.json`, `stage-N/`
+  folders. No nested `.git` inside stage folders; git history unrewritten.
+- **Dates:** kick-off Q&A Mon 14 Dec 2026 18:00 CET; submissions close
+  Mon 21 Dec 2026 18:00 CET (17:00 UTC).

@@ -56,10 +56,14 @@ class SeatSpec:
     mandate_file: str | None
 
 
+# Legacy SDK rehearsal seats. The submitted factory runs as BAND Desktop
+# seats (Coordinator, Accountant, DevOps, Coder) whose mandates live in
+# mandates/; these scripted adapters only prove mention routing offline.
 SEATS: dict[str, SeatSpec] = {
-    "planner": SeatSpec("planner", "planner", "planner.md"),
-    "builder": SeatSpec("builder", "builder", "builder.md"),
-    "checker": SeatSpec("checker", "checker", "checker.md"),
+    "planner": SeatSpec("planner", "planner", "coordinator.md"),
+    "builder": SeatSpec("builder", "builder", "coder.md"),
+    "checker": SeatSpec("checker", "checker", "devops.md"),
+    "accountant": SeatSpec("accountant", "accountant", "accountant.md"),
     "driver": SeatSpec("driver", "driver", None),
 }
 

@@ -1,0 +1,19 @@
+# Local development stack for reproducing the demo service container.
+# The submitted service ships its own per-stage Dockerfile + RUN.md in the
+# result repository; this file only proves the local Docker toolchain and
+# smoke-tests the rehearsal demo build. See docs/DOCKER.md.
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: examples/demo-app/Dockerfile
+    image: highland-demo:local
+    container_name: highland-demo
+    ports:
+      - "8080:8080"
+    volumes:
+      - demo-data:/data
+    restart: "no"
+
+volumes:
+  demo-data:
