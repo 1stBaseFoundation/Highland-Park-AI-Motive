@@ -34,7 +34,7 @@ the dispute record.
 | Coordinator | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Per-round exists-check, stage checklist, next steps, progress record |
 | Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s) |
 | DevOps | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Quality gates (static, tests it writes, isolated sandbox, harness verdicts), cleanup, refactors, 300-line file limit, modularity |
-| Timekeeper | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Activity record, pending-handoff ages judged on last-three lookback context, capped chases (30/60m) and one contextual escalation; hourly local routine tick |
+| Timekeeper | `openrouter/nvidia/nemotron-3.5-lightning:free` (low effort) | Activity record, pending-handoff ages judged on last-three lookback context, capped chases (30/60m) and one contextual escalation; hourly local routine tick. Lightest model by design (shallowest mandate) |
 
 Decision rules: Coder follows consultant recommendations by default or
 records a reason in-room. One consult round per question. DevOps PASS needs

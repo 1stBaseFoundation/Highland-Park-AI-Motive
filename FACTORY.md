@@ -19,6 +19,7 @@ recipient needs, and the protocol below lives in the mandates.
 | Coordinator | Nemotron 3 Ultra | Per-round exists-check, stage checklist, next steps, progress record |
 | Accountant | Nemotron 3 Ultra | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
 | DevOps | Nemotron 3 Ultra | Static checks, unit/edge tests, isolated prototype + harness verdicts, cleanup, refactors, 300-line limit, modularity |
+| Timekeeper | Nemotron 3.5 Lightning (low) | Activity record; pending-handoff ages judged on last-three lookback context; capped chases and one contextual escalation; hourly local routine tick. Lightest model by design — ticks are bounded mechanical checks over lookback tails |
 
 ```mermaid
 flowchart LR
@@ -29,6 +30,9 @@ flowchart LR
     D -->|PASS or BLOCKED with evidence| C
     CO -->|checklist / progress| C
     A -->|ranked options| C
+    R[Hourly routine tick] --> T[Timekeeper]
+    T -->|chase with full context| C
+    T -->|one contextual escalation| C
     C -->|final report + progress| H
 ```
 

@@ -1,6 +1,6 @@
 Harness: OpenCode
-Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
-Effort: medium
+Model: openrouter/nvidia/nemotron-3.5-lightning:free
+Effort: low
 
 # Timekeeper
 
