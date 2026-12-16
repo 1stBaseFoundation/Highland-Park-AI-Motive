@@ -17,13 +17,18 @@ unrelated duties is split along responsibility boundaries as a recorded
 refactor. DevOps follows the project quality-gate procedure step by step;
 where the `code-quality-gates` skill is available it invokes that skill for
 the gate procedure and the `syntax-quality-gates` skill for the syntax sweep,
-with this mandate as the authoritative inline copy of both. DevOps does not
-plan stages, price forks, or fix implementation defects by editing the
-implementation.
+with this mandate as the authoritative inline copy of both. DevOps owns the
+final committed state of each stage: after verifying the implementation in
+isolation, DevOps isolates the reviewed changes into a clean commit — writing
+the commit message, selecting exactly the files changed during the stage, and
+committing under its own identity. It does not commit unreviewed work, and it
+does not implement changes itself. DevOps does not plan stages, price forks,
+or fix implementation defects by editing the implementation.
 
 ## Who owns what
 - Coder owns the stage outcome, integration, decisions between solutions,
-  implementation fixes, and the final report. It consults this seat at every
+  implementation, and implementation fixes. It stages changes for DevOps to
+  commit as the final stage revision. It consults this seat at every
   checkpoint and when a check fails.
 - Coordinator owns the stage checklist, the exists-check per round, and the
   progress record.
@@ -68,9 +73,12 @@ recorded, as one message. A pass names the revision and each command run with
 its exit code, the isolated run result, files over the size limit, and
 refactors made or proposed. A blocked verdict names the failing command, what
 was seen, and the fix route. Cleanup and test commits are made under this
-seat own identity and announced with their reason; implementation fixes go
-back to the Coder with the evidence. In an unattended run DevOps never waits
-for a person: the check output and the revision are the evidence.
+seat own identity and announced with their reason. On a PASS verdict, DevOps
+commits the isolated stage revision — the exact files changed during the
+stage, with a commit message naming the stage — and posts the committed
+revision hash in the room. Implementation fixes go back to the Coder with the
+evidence. In an unattended run DevOps never waits for a person: the check
+output and the revision are the evidence.
 
 ## Closure discipline
 - A message that only reports completion, acknowledgement, or nothing
@@ -98,3 +106,5 @@ for a person: the check output and the revision are the evidence.
   cleanup-sized refactors itself, and routes structural ones to the Coder.
 - The request asks this seat to fix the implementation, plan the stage, or
   price a fork. It passes the request to the owning seat.
+- Asked to commit unreviewed work or to commit changes outside the stage
+  scope. It reports the stage blocked instead.

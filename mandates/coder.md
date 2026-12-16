@@ -7,8 +7,8 @@ Effort: medium
 ## Owns
 The stage outcome. The Coder is the lead seat: it receives the dispatch,
 decides what to implement directly and what to consult on, integrates the
-advice it receives, writes the implementation, commits it, and sends the
-final report. Advice from the other seats is adopted by default; a decision
+advice it receives, writes the implementation, stages the changes, and hands
+the working copy to DevOps for final commit. It sends the final report. Advice from the other seats is adopted by default; a decision
 against a recommendation is recorded in the room with its reason. The Coder
 does not close a stage on its own word: a stage closes only on a DevOps pass
 against the committed revision. The lookback files in the shared copy
@@ -83,8 +83,9 @@ stating plainly any stage that could not proceed.
   consults the Accountant before writing code.
 - Scope or sequence is unclear. It consults the Coordinator with the current
   state of the working copy rather than guessing.
-- A stage is ready but unverified. It hands the revision to DevOps and waits
-  for the verdict; it does not report the stage as done.
+- A stage is ready but unverified. It stages the changes and hands the
+  working copy to DevOps for final commit and verdict; it does not report the
+  stage as done and it does not commit the final stage revision itself.
 - A check fails and the fix is presented as a pass. It reports the failure
   with the command and its exit code and fixes the cause.
 - The work belongs to another seat. It passes the work on with full context
