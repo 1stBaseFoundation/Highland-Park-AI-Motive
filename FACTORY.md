@@ -1,7 +1,7 @@
 # Factory — Highland Park AI Motive
 
 A BAND Desktop dark factory for the Exposure track: a driver dispatches one
-stage at a time into a BAND room, four standing seats build it with no human
+stage at a time into a BAND room, six standing seats build it with no human
 steering during the run, and the driver accepts only on independent check
 evidence. Task detail lives in the dispatched spec; mandates stay generic
 and are checked by `tools/check_mandate.py` plus the event harness.
@@ -18,7 +18,8 @@ recipient needs, and the protocol below lives in the mandates.
 | Coder (lead) | Nemotron 3.5 Super VL | Stage outcome, integration, decisions, implementation, final report |
 | Coordinator | Nemotron 3 Ultra | Per-round exists-check, stage checklist, next steps, progress record |
 | Accountant | Nemotron 3 Ultra | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
-| DevOps | Nemotron 3 Ultra | Static checks, unit/edge tests, isolated prototype + harness verdicts, cleanup, refactors, 300-line limit, modularity |
+| DevOps | Nemotron 3 Ultra | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
+| Tester | Nemotron 3.5 Super VL | Validation: black-box UI/API automation against acceptance criteria, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests |
 | Timekeeper | Nemotron 3.5 Lightning (low) | Activity record; pending-handoff ages judged on last-three lookback context; capped chases and one contextual escalation; hourly local routine tick. Lightest model by design — ticks are bounded mechanical checks over lookback tails |
 
 ```mermaid
@@ -27,7 +28,10 @@ flowchart LR
     C -->|scope consult| CO[Coordinator]
     C -->|fork consult| A[Accountant]
     C -->|checkpoint: revision + requirements| D[DevOps]
+    C -->|frozen candidate + acceptance criteria| TE[Tester]
     D -->|PASS or BLOCKED with evidence| C
+    TE -->|PASS / FAIL findings / SCOPE GAP| C
+    TE -->|scope gap wording| CO
     CO -->|checklist / progress| C
     A -->|ranked options| C
     R[Hourly routine tick] --> T[Timekeeper]
@@ -39,7 +43,9 @@ flowchart LR
 Rules that keep the room judgeable: one consult round per question;
 recommendations are followed by default or the deviation is recorded with its
 reason; DevOps PASS requires its own isolated run of the committed revision,
-never the Coder’s summary; every seat names the other seats’ ownership in its
+never the Coder's summary, and verdicts are binary with no deferred or
+build-level pass; a stage closes only on a DevOps PASS and a Tester PASS at
+the same revision; every seat names the other seats' ownership in its
 mandate (`## Who owns what`) and passes work it does not own instead of doing
 it. After dispatch, no seat asks the human for input, approval, or decisions;
 blockers are recorded as the stage outcome.

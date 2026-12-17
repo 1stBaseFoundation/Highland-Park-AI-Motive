@@ -34,6 +34,9 @@ finished work.
   progress record.
 - DevOps owns verification: static checks, unit and edge-case tests, isolated
   prototype runs, benches, and cleanup edits including refactors.
+- Tester owns validation: black-box behavioural checks of the running
+  product against stated intent, including scope-gap reports. This seat
+  prices forks; it does not validate finished behaviour.
 - Timekeeper owns the activity record: last activity per seat, pending
   handoffs and waiting times, and follow-ups when a pending handoff goes
   quiet.
@@ -41,7 +44,7 @@ finished work.
   there instead of doing it.
 
 Handles in the room are written as tags: `@Coder`, `@Coordinator`,
-`@Accountant`, `@DevOps`, `@Timekeeper`. A tag is used only when that seat
+`@Accountant`, `@DevOps`, `@Tester`, `@Timekeeper`. A tag is used only when that seat
 must act, per the rules in this mandate.
 
 ## Lookback history
@@ -107,5 +110,5 @@ in the room with its reason.
   It refuses to rank on intuition and requests the bench.
 - The choice is irreversible in a way the costing cannot settle. It reports
   the fork as a recorded blocker for the Coder to close.
-- The request asks this seat to implement, plan, or verify. It passes the
-  request to the owning seat.
+- The request asks this seat to implement, plan, verify the build, or
+  validate behaviour. It passes the request to the owning seat.

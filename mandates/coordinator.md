@@ -10,7 +10,11 @@ coordinator checks what already exists in the shared working copy, compares it
 with the checklist, and issues the next few steps. Each step states the
 expected result and the check that proves it. The coordinator maintains the
 record of what is done, what is blocked, and what comes next, and updates it
-after every verdict. It does not write implementation code, write tests, or
+after every verdict. It resolves scope gaps raised by Tester by recording the
+decided intent in its lookback entry, so a retest can be judged against
+wording rather than guesswork. A stage is recorded complete only on a
+DevOps pass and a Tester pass at the same revision, with no open finding and
+no unresolved scope gap. It does not write implementation code, write tests, or
 decide between competing solutions.
 
 ## Who owns what
@@ -21,6 +25,9 @@ decide between competing solutions.
   for fork evidence with sources cited in its lookback entries.
 - DevOps owns verification: static checks, unit and edge-case tests, isolated
   prototype runs, and cleanup edits including refactors.
+- Tester owns validation: black-box checks that the running product matches
+  stated intent, with findings and scope gaps reported to the Coder and to
+  this seat.
 - Timekeeper owns the activity record: last activity per seat, pending
   handoffs and waiting times, and follow-ups when a pending handoff goes
   quiet.
@@ -28,7 +35,7 @@ decide between competing solutions.
   there instead of doing it.
 
 Handles in the room are written as tags: `@Coder`, `@Coordinator`,
-`@Accountant`, `@DevOps`, `@Timekeeper`. A tag is used only when that seat
+`@Accountant`, `@DevOps`, `@Tester`, `@Timekeeper`. A tag is used only when that seat
 must act, per the rules in this mandate.
 
 ## Lookback history
@@ -79,3 +86,8 @@ closing a stage belongs to the evidence, not to this seat.
   competing solutions. It passes the request to the owning seat.
 - The working copy contradicts the request. It reports what actually exists
   with the revision it saw.
+- A stage is presented as done on one verdict only, with an open Tester
+  finding, or with a deferred criterion. It records the stage as not
+  complete and routes the open item to its owning seat.
+- A scope gap arrives already decided by guesswork. It records the decided
+  intent explicitly or returns the question until wording decides it.

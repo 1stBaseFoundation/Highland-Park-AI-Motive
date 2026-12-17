@@ -83,11 +83,22 @@ git grep -nP '(?<!\.)\b(parseInt|parseFloat|isNaN|isFinite)\s*\('
 | Planner | Carries gate verdicts in stage state; never hands off a stage with a red gate as "done"; on **blocked**, re-plans or splits the stage. |
 | Builder | Writes code + tests in the same change; runs Gate 1/2 itself before handoff; handoff message includes the commands run and their exit codes as evidence. |
 | Checker | Independently re-runs Gate 1 + Gate 2 (does not trust the builder's summary), runs the Sonar sweep and the mandate/container gates; reports pass or **blocked** with the failing command. Owns Gate 3 instrumentation checks. |
+| Tester | Gate 4 validation: black-box acceptance on the frozen candidate, findings with severity, scope gaps to the Coordinator, defect retests. Does not read implementation for expectations. |
 | Driver/human | Confirms Gate 3 proof-logs. In the submitted run the driver posts the job and accepts/rejects the final handover only — no steering. |
 
 Factory-specific gates (same "blocked" semantics, alongside the three):
 mandate genericity checker at 0 findings; service builds/runs from a clean
-container with no outbound network; no secrets in git history.
+container with no outbound network; delivered artifact unpacked clean and
+started the user way; no secrets in git history.
+
+**Gate 4 — Validation (Tester seat).** Black-box system/acceptance checks on
+the frozen candidate started from a clean state: UI automation suited to the
+surface (Playwright for browser surfaces), direct service calls, positive,
+negative, boundary, persistence, and regression checks derived from the
+requirements wording, plus stated non-functional criteria. Findings carry
+quoted requirement, steps, expected vs actual, severity, and evidence paths.
+A criterion not observed is FAIL or SCOPE GAP, never a pass; the stage closes
+only on DevOps PASS plus Tester PASS at the same revision.
 
 ## Handoff format
 
