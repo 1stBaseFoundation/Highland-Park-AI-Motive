@@ -16,7 +16,7 @@ recipient needs, and the protocol below lives in the mandates.
 | Seat | Model (OpenCode via OpenRouter, `:free`) | Owns |
 |---|---|---|
 | Coder (lead) | Nemotron 3.5 Super VL | Stage outcome, integration, decisions, implementation, final report |
-| Coordinator | Nemotron 3 Ultra | Per-round exists-check, stage checklist, next steps, progress record |
+| Coordinator | Nemotron 3 Ultra | Per-round exists-check, stage checklist and batching, testability gate, scope decisions, progress record, one-way sign-off directive |
 | Accountant | Nemotron 3 Ultra | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
 | DevOps | Nemotron 3 Ultra | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
 | Tester | Nemotron 3.5 Super VL | Validation: black-box UI/API automation against acceptance criteria, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests |
@@ -25,30 +25,34 @@ recipient needs, and the protocol below lives in the mandates.
 ```mermaid
 flowchart LR
     H[Human dispatch] --> C[Coder / lead]
-    C -->|scope consult| CO[Coordinator]
-    C -->|fork consult| A[Accountant]
-    C -->|checkpoint: revision + requirements| D[DevOps]
-    C -->|frozen candidate + acceptance criteria| TE[Tester]
-    D -->|PASS or BLOCKED with evidence| C
-    TE -->|PASS / FAIL findings / SCOPE GAP| C
-    TE -->|scope gap wording| CO
-    CO -->|checklist / progress| C
-    A -->|ranked options| C
+    C -->|batch of 4-5 items: frozen candidate + checks| D[DevOps]
+    D -->|PASS or BLOCKED + revision| CO[Coordinator]
+    CO -->|test order when items-so-far testable| TE[Tester]
+    TE -->|PASS / FAIL findings / SCOPE GAP| CO
+    CO -->|continue / revisit directive + next batch| C
+    C <-->|fork consult side-channel| A[Accountant]
     R[Hourly routine tick] --> T[Timekeeper]
     T -->|chase with full context| C
     T -->|one contextual escalation| C
-    C -->|final report + progress| H
+    C -->|final report after sign-off| H
 ```
 
-Rules that keep the room judgeable: one consult round per question;
-recommendations are followed by default or the deviation is recorded with its
-reason; DevOps PASS requires its own isolated run of the committed revision,
-never the Coder's summary, and verdicts are binary with no deferred or
-build-level pass; a stage closes only on a DevOps PASS and a Tester PASS at
-the same revision; every seat names the other seats' ownership in its
-mandate (`## Who owns what`) and passes work it does not own instead of doing
-it. After dispatch, no seat asks the human for input, approval, or decisions;
-blockers are recorded as the stage outcome.
+Rules that keep the room judgeable: the loop is serialized one-way — Coder
+hands only to DevOps (batches of four to five checklist items, or a blocked
+item), DevOps verdicts only to Coordinator, Coordinator orders Tester only
+when the items done so far can be observed and waits for the verdict, then
+sends Coder one continue or revisit directive. Coder never messages
+Coordinator or Tester directly; status claims are not work. Accountant is a
+Coder-Accountant side-channel; Timekeeper chases wake a stalled seat and
+carry no new work. Recommendations are followed by default or the deviation is
+recorded with its reason; DevOps PASS requires its own isolated run of the
+committed revision, never the Coder's summary, and verdicts are binary with
+no deferred or build-level pass; a stage closes only on a DevOps PASS and a
+Tester PASS at the same revision, confirmed in a Coordinator directive; every
+seat names the other seats' ownership in its mandate (`## Who owns what`) and
+passes work it does not own instead of doing it. After dispatch, no seat asks
+the human for input, approval, or decisions; blockers are recorded as the
+stage outcome.
 
 All seats run the OpenCode runtime inside BAND Desktop (enable under
 Settings → Integrations; Band spawns the `opencode` CLI — never the Desktop
@@ -110,8 +114,8 @@ submitted run in a fresh room and fresh result repository.
 
 ## Status
 
-- Four mandates recorded and genericity-clean; Desktop/OpenCode provider
+- Six mandates recorded and genericity-clean; Desktop/OpenCode provider
   path verified live; test room seat exchange verified.
-- Pending: Docker installation (blocks harness/container gates), harness
-  environment, final four Desktop seats, toy rehearsal bench, submitted run.
+- Pending: Tester Desktop seat creation and re-paste of updated mandates into
+  all seats, toy rehearsal bench under the serialized ring, submitted run.
   See `docs/PLAN.md` for the live checklist.

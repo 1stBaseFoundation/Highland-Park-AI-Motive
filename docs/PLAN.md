@@ -1,6 +1,6 @@
 # Plan / progress — Dark Factory entry (Exposure track)
 
-Last updated: 15 Dec 2026. Authoritative sources:
+Last updated: 18 Dec 2026. Authoritative sources:
 `docs/BAND.md`, `docs/SCOPE.md`, `docs/QUALITY-GATES.md`, and the official
 kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
 
@@ -20,7 +20,7 @@ kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
 
 ## Factory design (locked 14–15 Dec 2026)
 
-Five BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
+Six BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
 (1,000 requests/day account). Mandates in `mandates/` (genericity checker:
 0 findings). Every mandate carries the full responsibility matrix, quoted
 seat handles, and closure discipline (terminal status messages, duplicate
@@ -30,26 +30,34 @@ the dispute record.
 
 | Seat | Model | Owns |
 |---|---|---|
-| Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report |
-| Coordinator | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Per-round exists-check, stage checklist, next steps, progress record |
-| Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s) |
-| DevOps | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Quality gates (static, tests it writes, isolated sandbox, harness verdicts), cleanup, refactors, 300-line file limit, modularity |
+| Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report; works in batches of 4–5 and hands only to DevOps |
+| Coordinator | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Stage checklist and batching, testability gate, scope decisions, progress record, sign-off directive to Coder |
+| Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
+| DevOps | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
+| Tester | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Validation: black-box UI/API acceptance on a Coordinator test order, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests; verdict to Coordinator only |
 | Timekeeper | `openrouter/nvidia/nemotron-3.5-lightning:free` (low effort) | Activity record, pending-handoff ages judged on last-three lookback context, capped chases (30/60m) and one contextual escalation; hourly local routine tick. Lightest model by design (shallowest mandate) |
 
-Decision rules: Coder follows consultant recommendations by default or
-records a reason in-room. One consult round per question. DevOps PASS needs
-the isolated harness run of the committed revision, never another seat’s
-summary. In the submitted run no seat asks the human anything after dispatch.
+Decision rules: serialized one-way ring — Coder batch handoff → DevOps
+verdict → Coordinator test order → Tester verdict → Coordinator directive
+(continue or revisit) → Coder. Coder never messages Coordinator or Tester
+directly; status claims are not work; Accountant consult is a Coder
+side-channel; Timekeeper chases carry no new work. Coder follows consultant
+recommendations by default or records a reason in-room. DevOps verdicts are
+binary (no deferred or build-level pass), and a stage closes only on DevOps
+PASS plus Tester PASS at the same revision, confirmed in a Coordinator
+directive. In the submitted run no seat asks the human anything after dispatch.
 
 ## Progress
 
 ### Done
 
 - [x] Repo, scope/plan/gates docs, BAND deep dive as mandatory first read.
-- [x] Five generic mandates recorded (`coordinator`, `accountant`, `devops`,
-      `coder`, `timekeeper`) with Harness/Model/Effort headers, quoted seat
-      handles, responsibility matrix, lookback and closure-discipline
-      sections; `tools/check_mandate.py` reports 0 findings.
+- [x] Six generic mandates recorded (`coordinator`, `accountant`, `devops`,
+      `coder`, `tester`, `timekeeper`) with Harness/Model/Effort headers,
+      quoted seat handles, responsibility matrix, lookback and
+      closure-discipline sections; `tools/check_mandate.py` reports 0 findings.
+      Ring serialized (18 Dec): Coder batch → DevOps → Coordinator → Tester →
+      Coordinator directive → Coder.
 - [x] Quality gates adapted into the DevOps mandate
       (`docs/QUALITY-GATES.md` remains the dev-side reference).
 - [x] OpenCode 1.19.6 installed; OpenRouter provider connected; model
@@ -107,12 +115,13 @@ Starfield $1,000/$600/$400 = $3,500 total. Rubric mapping:
 |---|---|---|
 | Factory | 25% | Generic mandates (checker 0, quoted handles, no track vocab); reusable via submission `FACTORY.md` (still to complete) incl. measured costs/time from lookbacks + Timekeeper summaries; catches/recovery shown in toy (501 baseline → claimed stages, loop-breaker fix) |
 | Exposure score | 30% | Held quarters per stage folder; stages 3–4 = 70% of this criterion. Gap: no stage built yet; sample-quarter tuning belongs in toy/practice, never by writing to shipped tests |
-| Agent Teamwork | 25% | Distributed work across 5 seats, DevOps rejections change code, lookback disputes quoted, unbroken git history, no steering after dispatch. Gap: delivery-time span starts at submitted room creation — create it only when ready to dispatch stage 1 |
+| Agent Teamwork | 25% | Distributed work across 6 seats, serialized one-way ring with gated handoffs, DevOps rejections change code, lookback disputes quoted, unbroken git history, no steering after dispatch. Gap: delivery-time span starts at submitted room creation — create it only when ready to dispatch stage 1 |
 | App | 20% | Stage-2 dashboard states + maintainable code (DevOps 300-line/SRP gates). Gap: no service exists until toy/submitted runs |
 
-Gates: (1) five Desktop seat identities + named mandates with
-Harness/Model lines — ready; (2) reciprocal `@handle` exchange in submitted
-room log — must occur in the fresh submitted room; (3) `stage-1/` clean-
+Gates: (1) six Desktop seat identities (Tester seat still to create) + named
+mandates with Harness/Model lines — five of six ready; (2) reciprocal
+`@handle` exchange in submitted room log — must occur in the fresh submitted
+room; (3) `stage-1/` clean-
 container start via `RUN.md` — pending first build; (4) generic mandates +
 spec-built code — checker clean, dispatch discipline holds the line.
 

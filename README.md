@@ -1,17 +1,18 @@
 # Highland Park AI Motive — Dark Factory
 
-A five-seat BAND Desktop dark factory built for the
+A six-seat BAND Desktop dark factory built for the
 [Starfield Labs × BAND Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon)
 (14–21 Dec 2026). The band — **Coder** (lead implementer), **Coordinator**
-(planning/progress), **Accountant** (costing + web research), **DevOps**
-(verification/tests), and **Timekeeper** (activity watchdog) — plans, hands
+(planning/progress/sign-off gate), **Accountant** (costing + web research),
+**DevOps** (verification/tests), **Tester** (validation/UI+API acceptance),
+and **Timekeeper** (activity watchdog) — plans, hands
 off, and independently checks its own work in a BAND room, then builds the
 **Exposure** service (fleet software vs security advisories, daily patch
 plan) with no human steering during the submitted run.
 
 All seats run the OpenCode runtime in BAND Desktop on free OpenRouter
 Nemotron models (Ultra for Coordinator/Accountant/DevOps, 3.5
-Super VL for Coder, 3.5 Lightning for Timekeeper). Every mandate is generic — task detail lives only in
+Super VL for Coder/Tester, 3.5 Lightning for Timekeeper). Every mandate is generic — task detail lives only in
 the dispatched spec — and every seat carries the full responsibility matrix
 plus a write-exclusive, append-only lookback history as the dispute record.
 
@@ -45,14 +46,15 @@ Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
 
 1. The driver dispatches one stage spec into the room, mentioning only the
    **Coder** (lead). Nothing goes to the band between dispatches.
-2. **Coordinator** checks what exists and issues the stage checklist;
-   **Accountant** prices genuine forks (with bench or Exa-researched
-   evidence); **DevOps** writes tests, runs the isolated prototype and the
-   event harness, and verdicts PASS/BLOCKED on evidence it produced itself.
-3. **Timekeeper** (hourly local routine tick) chases stalled handoffs and
-   records activity/waiting times; consultants document decisions in their
-   own lookback files before sharing them.
-4. Each stage folder is a complete clean-container service (`Dockerfile` +
+2. Work runs one-way in a serialized ring: **Coder** hands batches of 4–5
+   checklist items to **DevOps** (static/unit/isolated harness/artifact
+   launch verification + commit); DevOps verdicts to **Coordinator**;
+   Coordinator orders **Tester** when the items-so-far can be observed and
+   waits for its black-box UI/API acceptance verdict; Coordinator then sends
+   Coder one continue or revisit directive. **Accountant** prices genuine
+   forks on a Coder side-channel; **Timekeeper** (hourly local routine tick)
+   chases stalled handoffs outside the ring.
+3. Each stage folder is a complete clean-container service (`Dockerfile` +
    `RUN.md`), claimed only when its cumulative harness suites pass — and
    frozen once the next spec opens.
 
@@ -66,7 +68,7 @@ service run locally (`python tools/check_mandate.py mandates/`,
 AGENTS.md    mandatory read order for agents (BAND.md first)
 FACTORY.md   factory description (seats, handoffs, gates, reuse, costs)
 docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TOY-DISPATCH.md · TIMEKEEPER-ROUTINE.md
-mandates/    coordinator · accountant · devops · coder · timekeeper (generic, task detail excluded)
+mandates/    coordinator · accountant · devops · coder · tester · timekeeper (generic, task detail excluded)
 tools/       check_mandate.py (mandate genericity gate)
 agents/      legacy SDK rehearsal seats (offline only; submitted seats are Desktop-owned)
 examples/    demo-app/ (rehearsal placeholder, not the submitted app)

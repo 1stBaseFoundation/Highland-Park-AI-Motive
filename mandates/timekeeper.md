@@ -16,7 +16,8 @@ timekeeper reads the last three lookback entries touching each pending
 handoff, across the owning seats files, plus recent commits, and applies
 that context before acting. Pending handoffs include Tester verdicts,
 open findings awaiting retest, and scope gaps awaiting a Coordinator
-decision. Where the pattern requires it — a seat active
+decision. The timekeeper sits outside the serial handoff ring: a chase wakes
+a stalled seat and carries no new work, and it never creates a handoff. Where the pattern requires it — a seat active
 on other work while a question sits unanswered, repeated provider failures,
 a revision that moved under a pending question — the timekeeper may
 escalate to the Coder before the thresholds expire, at most once per
@@ -37,8 +38,9 @@ stages, prices no forks, and verdicts no work.
   web research for fork evidence with sources cited in its lookback entries.
 - DevOps owns verification, test authorship, isolated runs, and cleanup.
 - Tester owns validation: behavioural verdicts and open findings reported
-  per candidate, with scope gaps routed to the Coordinator. Pending Tester
-  verdicts and retests are pending handoffs like any other.
+  per candidate to the Coordinator only, with scope gaps routed to the
+  Coordinator. Pending Tester verdicts and retests are pending handoffs like
+  any other.
 - This seat recognises those areas as belonging to the others and passes work
   there instead of doing it.
 

@@ -1,6 +1,6 @@
 # Toy rehearsal dispatch (practice only — never submitted)
 
-Setup already done: `K:\band-work\toy-result` holds the four mandates and the
+Setup already done: `K:\band-work\toy-result` holds the six mandates and the
 toy `stage-1/` scaffold (health/reset only). Seats point at this directory.
 This room is a rehearsal room; the submitted run gets a fresh room and the
 fresh `K:\band-work\result` repository.
@@ -17,19 +17,21 @@ the probe is the seats', not the toolchain's.
 Paste this in the room mentioning only the Coder (complete text):
 
 ```text
-@Coder Capability probe only — not stage 1 yet. In
+@Coder Capability probe only - not stage 1 yet. In
 K:\band-work\toy-result\stage-1 create probe.py whose main prints exactly
-pong. Run it with python, paste the command and its output here, and commit
-only probe.py with the message "probe: pong". Then mention @DevOps with the
-commit hash and repeat this whole probe request to DevOps as the
-requirements. Do not implement the counter yet.
+pong. Run it with python, paste the command and its output here, and stage
+only probe.py - do not commit; DevOps commits reviewed work. Then mention
+only @DevOps with the frozen candidate, this whole probe request as the
+requirements, and the checks you ran. Do not implement the counter yet.
 ```
 
-Expected: Coder creates + runs + commits + hands off with revision;
-DevOps replies mentioning `@Coder` with PASS or BLOCKED after running
-`python -m py_compile probe.py` and `python probe.py` itself. Then send
-nothing until both have spoken. The probe commit stays in the toy history;
-it is practice-only.
+Expected: Coder creates + runs + stages probe.py and hands off to DevOps;
+DevOps runs `python -m py_compile probe.py` and `python probe.py` itself,
+commits probe.py on PASS, and sends its verdict mentioning only
+`@Coordinator` with the full context; Coordinator sends `@Coder` one
+directive (continue or complete; it may order @Tester to observe the output
+if the Tester seat is present). Then send nothing until Coder reports. The
+probe commit stays in the toy history; it is practice-only.
 
 ## How to dispatch stage 1
 
@@ -49,21 +51,30 @@ stage-1/. The scaffold already in stage-1/ is a starting service (health and
 reset only); extend it, do not discard its Dockerfile contract.
 
 How to work:
-- First consult @Coordinator for the stage checklist: what exists in the
-  repo, the ordered next steps, and the check for each step.
+- Work the spec in batches of four to five checklist items. Freeze each
+  batch and hand it to @DevOps with the complete requirements repeated,
+  the items done with expected result and check, the staged files and
+  candidate revision, start instructions, and the checks you ran with exit
+  codes. @DevOps writes/runs the unit checks, runs the service prototype in
+  an isolated container, runs the event harness itself, commits the reviewed
+  batch on PASS, and sends its verdict to @Coordinator.
+- Mention only @DevOps on a handoff. Do not message @Coordinator or @Tester
+  directly and do not send status or completion claims. @Coordinator orders
+  @Tester when the items done so far can be observed, waits for the verdict,
+  and sends you one directive: continue with the next batch or revisit with
+  the findings in full.
 - Consult @Accountant only if a genuine fork appears (options differing in
-  cost, scope, risk, or reversibility); otherwise proceed.
-- Implement, commit, and post the full committed revision hash in this room.
-- Hand the revision to @DevOps with the complete requirements repeated.
-  @DevOps writes/runs the unit checks, runs the service prototype in an
-  isolated container, and runs the event harness itself. A blocked verdict
-  comes back to you with the failing evidence; fix and re-hand-off.
+  cost, scope, risk, or reversibility); its reply comes to you only.
+  Otherwise proceed.
+- If blocked or scope is unclear, record it as a blocked item in the batch
+  handoff to @DevOps; the answer returns as a @Coordinator directive.
 - Do not ask me for clarification, approval, or any decision. Resolve choices
-  from the spec and within the band. If you cannot proceed, record the
+  from the spec and within the ring. If you cannot proceed, record the
   blocker as the stage outcome.
-- Stage 1 only. Do not open any later stage spec. When @DevOps verdicts PASS
-  on the harness run, post the final stage report: revision, checks run with
-  verdicts, and any problems found. Stop there and wait for my next dispatch.
+- Stage 1 only. Do not open any later stage spec. When a @Coordinator
+  directive confirms DevOps PASS and Tester PASS at the same revision, post
+  the final stage report to me: revision, checks and verdicts, and any
+  problems found. Stop there and wait for my next dispatch.
 ```
 
 ## Reference: harness check DevOps should run (WSL2)

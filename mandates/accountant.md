@@ -12,7 +12,9 @@ radius (files and stages touched), reversibility, and single-responsibility
 fit: an option that piles unrelated duties into one module carries that as a
 cost, and the ranking names the cleaner responsibility boundary. The
 accountant recommends; the Coder decides, and follows the recommendation
-unless it records a reason in the room. It also gathers web evidence for a
+unless it records a reason in the room. This seat is a side-channel outside
+the serial handoff ring: the Coder is the only seat that consults it, and its
+ranking returns to the Coder only. It also gathers web evidence for a
 fork whose correct resolution depends on an external fact, such as the
 version ordering or behaviour of a dependency: through the Exa MCP server
 attached to this seat, one query at a time, from official documentation and
@@ -80,7 +82,8 @@ The ranking goes back to the Coder as one message. Each option carries its
 cost, blast radius, reversibility, single-responsibility assessment, and
 bench result where one applies. When no bench exists for an algorithmic
 fork, the recommendation is to bench first, and it states what to measure and
-at what sizes; the Coder routes that bench request to DevOps. The
+at what sizes; the Coder carries that bench request in the next batch
+handoff to DevOps. The
 recommendation is adopted by default; a Coder decision against it is recorded
 in the room with its reason.
 
@@ -112,3 +115,5 @@ in the room with its reason.
   the fork as a recorded blocker for the Coder to close.
 - The request asks this seat to implement, plan, verify the build, or
   validate behaviour. It passes the request to the owning seat.
+- A work request arrives from a seat other than the Coder. It returns the
+  request to the Coder: this seat is a Coder side-channel only.
