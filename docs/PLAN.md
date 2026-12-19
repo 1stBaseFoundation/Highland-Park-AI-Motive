@@ -91,6 +91,23 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       (`Highland-Park-AI-Motive-Submission`).
 
 ### Blocked / next, in order
+- [ ] Gate-hardening bench round (19 Dec): toy stage 1 was dispatched on the
+      ring mandates but produced ring violations — Coordinator closed on
+      DevOps PASS alone ("Tester verdict N/A … effectively pass"), DevOps
+      replied to Coder directly and accepted SHA-256 hashes as a revision in
+      a non-git working copy, Coordinator messaged DevOps, and the PORT
+      default spec line (8080) was delivered as 8088 and PASSed anyway.
+      Tester never woke: no message ever mentioned `@Tester`, and jamd shows
+      only coder/devops/coordinator waking. Hardening applied to all six
+      mandates: mandatory test order after any DevOps PASS with observable
+      criteria (final batch always ordered), literal Tester PASS required for
+      closure ("N/A / effectively pass" forbidden), no DevOps→Coder messages
+      at all, DevOps git-init baseline + BLOCKED on hash-only candidates,
+      literal-wording requirement checks including defaults, Coder working-
+      copy confinement. Next bench: toy stage 2 in `K:\band-work\1st-build`
+      (result dir + port default 8088 per operator), pre-dispatch checklist
+      in `docs/TOY-DISPATCH.md` (handle exchange, confirm Tester wakes before
+      dispatch).
 - [ ] Toy stages 1–4 in a fresh room with final mandates pasted into seat
       Instructions: DevOps runs harness checks per stage, revision posted in
       room, `room.json` downloaded, `harness check` clean. Record bench

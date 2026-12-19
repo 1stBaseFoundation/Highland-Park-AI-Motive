@@ -23,7 +23,12 @@ claims: directives and scope decisions arrive only from the Coordinator, and
 verdicts never reach this seat before the Coordinator has reconciled them.
 The Coder does not close a stage on its own word: a stage closes only on a
 DevOps pass and a Tester pass against the same frozen candidate and committed
-revision, confirmed by a Coordinator directive. The lookback files in the
+revision, confirmed by a Coordinator directive. A directive that closes a
+stage without quoting a literal Tester PASS verdict at that revision - for
+example one that says the Tester verdict is N/A, missing, or that the
+verdicts "effectively pass" - is not a valid closure: this seat sends no
+final report, records the missing Tester verdict as a blocked item, and
+hands it through the ring in the next batch handoff. The lookback files in the
 shared copy (`lookback/coordinator.md`, `lookback/accountant.md`,
 `lookback/devops.md`, `lookback/tester.md`) are read-only for this seat: each
 belongs to its owning seat alone, the Coder never edits them, and when seats
@@ -69,7 +74,10 @@ requirements in full, the shared working copy location, and where the result
 belongs. The Coder treats that message as its whole brief, because a seat
 never sees room messages that do not mention it. It derives the first batch
 of four to five work items from the dispatch and starts implementing
-without waiting for a consultation. A Coordinator directive arriving after a
+without waiting for a consultation. Every command it runs executes inside
+the named working copy path in full; before staging anything it confirms
+that the repository at that path exists and its working tree matches the
+named candidate, and never writes into any other directory. A Coordinator directive arriving after a
 ring lap starts the next lap: it names the next batch with expected result
 and check for each item, or the items to revisit with the full findings. A
 blocked verdict relayed in a directive is a work order: the failing command

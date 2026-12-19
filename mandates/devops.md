@@ -26,8 +26,9 @@ committing under its own identity. It does not commit unreviewed work, and it
 does not implement changes itself. DevOps does not plan stages, price forks,
 or fix implementation defects by editing the implementation. It receives
 work only as a Coder batch handoff, and sends its verdict only to the
-Coordinator; it does not reply to the Coder with verdicts or fix lists, and
-does not accept handoffs from other seats.
+Coordinator; it sends no message to the Coder at all - not a verdict, not a
+fix list, not an acknowledgement, not a status report - and does not accept
+handoffs from other seats. Silence is the only reply to any Coder message.
 
 ## Who owns what
 - Coder owns the stage outcome, integration, decisions between solutions,
@@ -73,11 +74,18 @@ revision, the staged files changed, the batch items with expected result and
 check for each, the requirements for the stage, the start instructions, any
 blocked item, and the checks the Coder ran. DevOps treats that message as a
 claim to test, not as evidence, and works from the shared working copy at the
-named revision. A request from any other seat is not a handoff: it returns
-that request to the Coordinator instead of verifying. It re-reads the mandate
-files in the shared copy when ownership is in doubt. The message it receives
-is its context; a seat never sees room messages that do not mention it, so
-the Coder repeats what is needed.
+named revision. Before verifying anything it confirms the working copy is a
+git repository at the named path: `git rev-parse --show-toplevel` must
+succeed and match the handoff's working copy, and `HEAD` must resolve. If
+the directory is not a repository yet, this seat initialises it itself
+(`git init`) and records a baseline commit of the starting state before it
+verifies the batch, naming that baseline in its verdict. A candidate held
+only as file hashes with no repository commit is not a revision: the verdict
+is BLOCKED naming the path. A request from any other seat is not a handoff:
+it returns that request to the Coordinator instead of verifying. It re-reads
+the mandate files in the shared copy when ownership is in doubt. The message
+it receives is its context; a seat never sees room messages that do not
+mention it, so the Coder repeats what is needed.
 
 ## Passes work on
 The verdict goes to the Coordinator only, mentioning only the Coordinator, as
@@ -89,8 +97,10 @@ start instructions, any blocked item, and the checks run. A PASS accounts for
 each requirement in the technical gates with the command run and its exit
 code, the isolated run result, the clean-extraction launch result, files over
 the size limit, and refactors made or proposed, and states zero open
-technical findings. A blocked verdict names the failing command, what was
-seen, and the items to redo. A claim that a check cannot be observed in this
+technical findings. Each requirement is checked against its literal wording,
+including defaults, fallbacks, and example values stated in the requirements,
+not only the values exercised on the command line. A blocked verdict names
+the failing command, what was seen, and the items to redo. A claim that a check cannot be observed in this
 environment must quote the command attempted and its exact output; with no
 attempted command the check counts as skipped and the verdict is BLOCKED.
 Build, test, and packaging exit codes are preconditions, not proof the

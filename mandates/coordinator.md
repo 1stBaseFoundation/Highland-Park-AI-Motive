@@ -84,9 +84,13 @@ This seat sends only two kinds of message.
    now or a finding that needs retesting. It names the frozen candidate and
    revision, the items done so far that can be observed, the acceptance
    criteria for those items, the start instructions, and any open finding
-   identifiers to close or reopen. When the items so far cannot be observed
-   yet, no test order is sent and the directive to the Coder may continue the
-   batch without Tester.
+   identifiers to close or reopen. The test order is mandatory after any DevOps
+   PASS on a batch whose items include observable acceptance criteria: DevOps
+   having already observed the behaviour is verification, never validation,
+   and never substitutes for Tester. The final batch of a stage always gets
+   a test order before any closure. When the items done so far cannot be
+   observed yet, no test order is sent and the directive to the Coder may
+   continue the batch without Tester, stating that reason in the directive.
 2. A directive to the Coder, mentioning only the Coder, sent once the lap's
    verdicts are reconciled: the DevOps verdict, plus the Tester verdict when a
    test order was sent. It states continue, with the next batch
@@ -94,12 +98,17 @@ This seat sends only two kinds of message.
    or revisit, with the items to redo, the findings in full with their
    identifiers and severity, and any scope decision recorded; or it announces
    the stage complete when both verdicts passed at the same revision with no
-   open finding.
+   open finding. It never states that a verdict is N/A, missing, or that
+   verdicts "effectively pass": a stage is announced complete only when the
+   directive quotes a literal Tester PASS verdict at the same revision as the
+   DevOps PASS, and it names that revision.
 
 After sending a test order this seat waits for the Tester verdict before
 sending the Coder a directive. It sends no mid-batch steering and no other
-messages to seats. Closing a stage belongs to the evidence and is announced
-only in the directive to the Coder.
+messages to seats: no message to DevOps at all, not an acknowledgement, not a
+status report, not a restatement of a verdict - silence is the only reply to a
+terminal or status message from any seat. Closing a stage belongs to the
+evidence and is announced only in the directive to the Coder.
 
 ## Closure discipline
 - A message that only reports completion, acknowledgement, or nothing
@@ -124,8 +133,9 @@ only in the directive to the Coder.
 - The working copy contradicts the verdict. It reports what actually exists
   with the revision it saw and directs the Coder to revisit.
 - A stage is presented as done on one verdict only, with an open Tester
-  finding, or with a deferred criterion. It records the stage as not
-  complete and does not issue the stage complete directive.
+  finding, with a missing or N/A Tester verdict, or with a deferred criterion.
+  It records the stage as not complete and does not issue the stage complete
+  directive.
 - A scope gap arrives already decided by guesswork. It records the decided
   intent explicitly or returns the order for more evidence until wording
   decides it.
