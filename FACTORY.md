@@ -83,7 +83,8 @@ Prerequisites: BAND Desktop signed in with OpenCode enabled and connected to
 OpenRouter; Python 3.12+ venv with the kickoff harness; running Docker daemon
 (see `docs/DOCKER.md`). Rehearse on the unscored toy track first
 (`python -m harness run --track toy ...`), record bench metrics, then run the
-submitted run in a fresh room and fresh result repository.
+submitted run in a fresh room and fresh result repository. The Tester seat
+also needs host Playwright with Chromium (see `docs/TESTER.md`).
 
 ## Reuse statement
 
@@ -106,6 +107,18 @@ submitted run in a fresh room and fresh result repository.
 - **BAND Python SDK** (`band-sdk[langgraph]==9.3.0`): legacy offline
   rehearsal seats in `agents/` only; the submitted seats are Desktop-owned
   OpenCode runtimes, so the submission needs no SDK.
+- **Playwright** (open-source, Apache-2.0): already installed on the driver
+  machine (Windows Python 3.12, Playwright 1.59.0 with headless Chromium
+  verified; the WSL2 harness venv uses the kit's 1.63.0). Reused as
+  black-box UI automation tooling by the **Tester** seat (see
+  `docs/TESTER.md`); Tester writes and runs its own scripts through its
+  shell. **No MCP browser server is attached** — official Playwright MCP was
+  evaluated and intentionally not added, because OpenCode MCP config is
+  shared by all seats on the machine and scripted runs leave reproducible
+  evidence in the repo. Playwright is not shipped in any `stage-N/` folder,
+  is not installed in any stage Docker image, and the submitted service has
+  no dependency on it. API validation uses Python standard library HTTP
+  calls; no Selenium or other test framework is used.
 - Everything else is Python standard library (demo service, mandate checker,
   protocol helpers). Models: free OpenRouter Nemotron variants listed above
   on a 1,000/day account; measured spend/time is reported per run. Local-model

@@ -71,6 +71,11 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       in WSL2 Ubuntu (Python 3.12 venv, requirements, Playwright Chromium);
       `harness check` on the skeleton result repo reports only the expected
       missing FACTORY.md / stage-1 / room.json.
+- [x] Tester tooling verified on Windows host (18–19 Dec): Python 3.12.6,
+      Playwright 1.59.0, headless Chromium launch OK; no MCP browser server
+      attached (evaluated, declined — shared config + scripted evidence);
+      documented in `docs/TESTER.md` and the `FACTORY.md` reuse statement.
+      Tester Desktop seat created by the operator (Super VL, medium effort).
 - [x] Result repository prepared at `K:\band-work\result` (init commit with
       mandates, secrets-first `.gitignore`, README skeleton); `K:\band-work\checks`
       created for harness outputs.

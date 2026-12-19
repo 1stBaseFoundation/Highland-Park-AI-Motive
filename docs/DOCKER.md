@@ -51,6 +51,16 @@ Run from the kickoff checkout. This repo is reachable in WSL2 as
 `/mnt/k/Highland Park AI-motive`; a separate result repository gets the same
 treatment. Seats in BAND Desktop keep using Windows absolute paths.
 
+Two distinct Playwright installs exist and must not be conflated:
+
+- **WSL2 harness venv** (above): the kickoff kit's own Playwright (1.63.0),
+  used by the event harness.
+- **Windows host** (see `docs/TESTER.md`): the Tester seat's Playwright for
+  Python (1.59.0 + Chromium), used for black-box UI acceptance runs.
+
+Stage containers under test never install Playwright and stay offline;
+Playwright is only the external observer.
+
 ## Notes
 
 - Builds may fetch dependencies; isolated judging runs have no outbound

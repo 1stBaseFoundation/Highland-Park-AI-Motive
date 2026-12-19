@@ -60,14 +60,18 @@ Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
 
 Offline, without BAND: mandate checker, SDK rehearsal seats, and the demo
 service run locally (`python tools/check_mandate.py mandates/`,
-`.venv\Scripts\python.exe -m pytest -q`). See [`FACTORY.md`](FACTORY.md).
+`.venv\Scripts\python.exe -m pytest -q`). The Tester seat drives the running
+service with host-installed **Playwright** (headless Chromium) and Python
+stdlib HTTP — a factory-host tool like Docker, never shipped in a stage
+folder or image; no MCP browser server is attached. See
+[`docs/TESTER.md`](docs/TESTER.md) and [`FACTORY.md`](FACTORY.md).
 
 ## Repository layout (this repo)
 
 ```
 AGENTS.md    mandatory read order for agents (BAND.md first)
 FACTORY.md   factory description (seats, handoffs, gates, reuse, costs)
-docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TOY-DISPATCH.md · TIMEKEEPER-ROUTINE.md
+docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TESTER.md · TOY-DISPATCH.md · TIMEKEEPER-ROUTINE.md
 mandates/    coordinator · accountant · devops · coder · tester · timekeeper (generic, task detail excluded)
 tools/       check_mandate.py (mandate genericity gate)
 agents/      legacy SDK rehearsal seats (offline only; submitted seats are Desktop-owned)
