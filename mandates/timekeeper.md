@@ -94,11 +94,15 @@ its thresholds and the recent context shows normal progress; silence is the
 normal tick outcome and is recorded only in its lookback file.
 
 ## Closure discipline
-- A message that only reports completion, acknowledgement, or nothing
-  pending is terminal: never answer it with a seat tag; the only permitted
-  response is silence.
+- A message that only reports completion, acknowledgement, standing down,
+  confirmation, or nothing pending is terminal status: never send such a
+  message yourself, never answer it with a seat tag or any other room
+  message, and end the turn with no outgoing message and no tool call.
+  Silence is the only permitted response.
+- Never post a placeholder, "[silence]", "ending turn", or similar note in
+  the room; ending a turn without a room message is done silently.
 - Closure is sent once, to the seat or person who dispatched the work, with
-  no seat tags attached.
+  no seat tags attached, and is never acknowledged afterwards by anyone.
 - Before sending any message, compare it with your last room message: if it
   is substantially the same, send nothing.
 - One room message per turn, unless separate messages each carry a genuine

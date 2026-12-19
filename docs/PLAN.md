@@ -108,6 +108,28 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       (result dir + port default 8088 per operator), pre-dispatch checklist
       in `docs/TOY-DISPATCH.md` (handle exchange, confirm Tester wakes before
       dispatch).
+- [ ] Round-2 bench (19 Dec, dirty 1st-build): the hardened ring gates worked
+      for the core loop — Tester woke, was ordered, returned a literal PASS
+      at `e9f1b23`, raised scope gap T-SCOPE-1 (RUN.md 204 vs Content-Type),
+      Coordinator resolved it in lookback, closure directive quoted both
+      verdicts at the same revision. But: leftover first-try files were
+      committed as baseline so the round validated stale output; `git init`
+      landed in `stage-1/.git` (working-copy root never a repo, nested
+      repo, lookback committed inside stage folder); a post-closure commit
+      `5b3e2fa` drifted the cited revision; DevOps/Coordinator ran a ~20-msg
+      "confirmed standing down" acknowledgement loop with Coder posting
+      `[silence — end turn]` to @DevOps and a Coder→Coordinator status note.
+      Fixes applied: 1st-build wiped clean (no archive); all six mandates
+      get stricter closure discipline (standing-down/acknowledgement never
+      sent and never answered; end turn with no outgoing message/tool call;
+      no `[silence]` placeholders; Coder silent after final report);
+      DevOps git-init only at working-copy root, nested `.git` or toplevel
+      in a stage folder = BLOCKED; closed revision frozen (no post-verdict
+      commit for that stage); stage folders hold only the spec's deliverable
+      (tests/caches/notes/evidence/lookback outside, at working-copy root);
+      Coder writes only deliverable into stage folder and never runs
+      `git init`. Next: fresh toy stage 1 dispatch in clean `1st-build`
+      (`docs/TOY-DISPATCH.md`), default port 8088 per operator.
 - [ ] Toy stages 1–4 in a fresh room with final mandates pasted into seat
       Instructions: DevOps runs harness checks per stage, revision posted in
       room, `room.json` downloaded, `harness check` clean. Record bench
