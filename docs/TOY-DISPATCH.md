@@ -6,15 +6,17 @@ BAND room, in what order, and what to check afterwards.
 
 **The app spec lives in the kickoff kit**, not in this repo:
 
-- Stage 1: `K:\starfield-buildathon-2026\challenges\toy\spec\stage-1.md`
-- Stage 2: `…\challenges\toy\spec\stage-2.md` (stage 3 and 4 are siblings)
+- `K:\starfield-buildathon-2026\challenges\toy\spec\stage-1.md`
+- `K:\starfield-buildathon-2026\challenges\toy\spec\stage-2.md`
+- `K:\starfield-buildathon-2026\challenges\toy\spec\stage-3.md`
+- `K:\starfield-buildathon-2026\challenges\toy\spec\stage-4.md`
 
 A dispatch is two pastes into the room: the complete text of that stage's
 spec file, then the instruction block below — both in an `@Coder` message (or
 the block as the next `@Coder` message). Nothing else is pasted; the seats
 read the spec from the room, never from a file path alone. The submitted run
-uses the Exposure specs (`…\challenges\exposure\spec\stage-1.md` … `stage-4.md`)
-the same way.
+uses the Exposure specs (`K:\starfield-buildathon-2026\challenges\exposure\spec\stage-1.md`
+through `stage-4.md`) the same way.
 
 Setup: `K:\band-work\1st-build` is the working copy for this bench, wiped
 clean on 19 Dec — it contains only `mandates/` and this runbook. The
