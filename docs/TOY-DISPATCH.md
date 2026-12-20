@@ -19,7 +19,9 @@ uses the Exposure specs (`K:\starfield-buildathon-2026\challenges\exposure\spec\
 through `stage-4.md`) the same way.
 
 Setup: `K:\band-work\1st-build` is the working copy for this bench, wiped
-clean on 19 Dec — it contains only `mandates/` and this runbook. The
+clean on 19 Dec — it contains only `mandates/`, this runbook, and the synced
+`.opencode/plugins/rate-limit-guard.ts` (pacing 3–4 s between model requests,
+retry backoff, HTTP 429 guard; copied by `tools/sync_mandates.py`). The
 submitted run gets the fresh `K:\band-work\result` repository and a fresh
 room. Seats' working directory points at `K:\band-work\1st-build`.
 
@@ -29,6 +31,9 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
    dispatch, run `python tools/sync_mandates.py --check` from
    `K:\Highland Park AI-motive`: it must report `0 failed`. If it reports
    drift or a missing copy, run `python tools/sync_mandates.py` and re-check.
+   The sync also carries `tools/plugins/rate-limit-guard.ts` into
+   `.opencode/plugins/`; confirm `opencode plugin list` in the working copy
+   shows `rate-limit-guard`.
 2. Confirm the working copy is clean: no leftover `stage-N/`, `lookback/`,
    caches, or `.git` inside `1st-build` — DevOps initialises the repository
    at the working-copy root itself.

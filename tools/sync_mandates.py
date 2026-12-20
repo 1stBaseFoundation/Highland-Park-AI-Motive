@@ -29,6 +29,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 MANDATES_DIR = "mandates"
 RUNBOOK = Path("docs") / "TOY-DISPATCH.md"
 RUNBOOK_TARGET = Path("TOY-DISPATCH.md")
+PLUGINS_DIR = Path("tools") / "plugins"
+PLUGINS_TARGET = Path(".opencode") / "plugins"
 
 # Working copies that carry the mandates on this host. Override with --dest,
 # or set BAND_WORK_ROOT to move the parent directory.
@@ -85,6 +87,16 @@ def collect_sources(source_root: Path) -> list[Copy]:
     if runbook.is_file():
         copies.append(
             Copy(label=RUNBOOK.as_posix(), source=runbook, target=RUNBOOK_TARGET)
+        )
+    plugins_dir = source_root / PLUGINS_DIR
+    if plugins_dir.is_dir():
+        copies.extend(
+            Copy(
+                label=f"{PLUGINS_DIR.as_posix()}/{path.name}",
+                source=path,
+                target=PLUGINS_TARGET / path.name,
+            )
+            for path in sorted(plugins_dir.glob("*.ts"))
         )
     return copies
 

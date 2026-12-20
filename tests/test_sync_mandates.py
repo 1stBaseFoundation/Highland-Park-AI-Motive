@@ -71,6 +71,20 @@ def test_submission_copy_skips_the_runbook(tmp_path: Path) -> None:
     assert not (dest / "TOY-DISPATCH.md").exists()
 
 
+def test_sync_copies_runtime_plugins_into_opencode_plugins(tmp_path: Path) -> None:
+    source = build_source(tmp_path)
+    plugins = source / "tools" / "plugins"
+    plugins.mkdir(parents=True)
+    (plugins / "guard.ts").write_text("export default {}\n", encoding="utf-8")
+    dest = build_dest(tmp_path, "result")
+    results = sync(dest, collect_sources(source))
+    labels = {result.label for result in results}
+    assert "tools/plugins/guard.ts" in labels
+    target = dest / ".opencode" / "plugins" / "guard.ts"
+    assert target.read_text(encoding="utf-8") == "export default {}\n"
+    assert {result.status for result in check(dest, collect_sources(source))} == {"MATCH"}
+
+
 def test_main_check_returns_zero_when_copies_match(tmp_path: Path) -> None:
     source = build_source(tmp_path)
     dest = build_dest(tmp_path)

@@ -147,6 +147,17 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       Timekeeper escalation recommends chase or recorded blocker only and
       Coder carries it as a blocked item; provider-failure retry rule stays
       Accountant-only for now.
+- [ ] Rate-limit workaround (20 Dec): BAND exposes no per-agent rate limit or
+      tool-call pause, and its ACP client abandons a turn on OpenCode's
+      `provider.rate-limit` (429) error. Added local OpenCode plugin
+      `tools/plugins/rate-limit-guard.ts` (synced to
+      `.opencode/plugins/` in every working copy): per-session 3–4 s pacing
+      between model requests, retry hook with 3 s exponential backoff capped
+      at 60 s honouring `retryAfterMs`, and an `http.response` guard that
+      re-issues 429/5xx responses up to 8 times. Verified against a local mock
+      OpenAI endpoint: 4 consecutive 429s recovered (3 s then 6 s retries),
+      and a tool-call round trip spaced the two model requests 3.03 s apart.
+      `opencode plugin list` in `1st-build` shows `rate-limit-guard`.
 - [ ] Toy stages 1–4 in a fresh room with final mandates pasted into seat
       Instructions: DevOps runs harness checks per stage, revision posted in
       room, `room.json` downloaded, `harness check` clean. Record bench

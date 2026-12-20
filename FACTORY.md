@@ -119,6 +119,15 @@ also needs host Playwright with Chromium (see `docs/TESTER.md`).
   is not installed in any stage Docker image, and the submitted service has
   no dependency on it. API validation uses Python standard library HTTP
   calls; no Selenium or other test framework is used.
+- **Rate-limit guard** (`tools/plugins/rate-limit-guard.ts`): a local OpenCode
+  plugin, copied into each working copy's `.opencode/plugins/` by
+  `tools/sync_mandates.py`. No external package or service: it uses the
+  runtime's own session hooks to pace model requests 3-4 s apart per session,
+  retry transient provider failures with capped backoff (honouring
+  `retryAfterMs`), and re-issue HTTP 429/5xx responses so a rate-limited turn
+  is not lost. Added after BAND's ACP client abandoned turns on
+  `provider.rate-limit` (HTTP 429); BAND exposes no per-agent rate limit or
+  tool-call pause setting.
 - Everything else is Python standard library (demo service, mandate checker,
   protocol helpers). Models: free OpenRouter Nemotron variants listed above
   on a 1,000/day account; measured spend/time is reported per run. Local-model
