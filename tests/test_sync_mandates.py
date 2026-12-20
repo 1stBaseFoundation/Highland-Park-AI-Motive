@@ -85,6 +85,27 @@ def test_sync_copies_runtime_plugins_into_opencode_plugins(tmp_path: Path) -> No
     assert {result.status for result in check(dest, collect_sources(source))} == {"MATCH"}
 
 
+def test_sync_prunes_retired_mandates_and_plugins(tmp_path: Path) -> None:
+    source = build_source(tmp_path)
+    plugins = source / "tools" / "plugins"
+    plugins.mkdir(parents=True)
+    (plugins / "guard.ts").write_text("export default {}\n", encoding="utf-8")
+    dest = build_dest(tmp_path)
+    copies = collect_sources(source)
+    sync(dest, copies)
+    (dest / "mandates" / "timekeeper.md").write_text("# Retired\n", encoding="utf-8")
+    (dest / ".opencode" / "plugins" / "old.ts").write_text("old\n", encoding="utf-8")
+    (dest / "notes.md").write_text("keep me\n", encoding="utf-8")
+    stale = {result.label for result in check(dest, copies) if result.status == "STALE"}
+    assert stale == {"mandates/timekeeper.md", ".opencode/plugins/old.ts"}
+    results = sync(dest, copies)
+    assert {result.label for result in results if result.status == "PRUNED"} == stale
+    assert not (dest / "mandates" / "timekeeper.md").exists()
+    assert not (dest / ".opencode" / "plugins" / "old.ts").exists()
+    assert (dest / "notes.md").read_text(encoding="utf-8") == "keep me\n"
+    assert {result.status for result in check(dest, copies)} == {"MATCH"}
+
+
 def test_main_check_returns_zero_when_copies_match(tmp_path: Path) -> None:
     source = build_source(tmp_path)
     dest = build_dest(tmp_path)

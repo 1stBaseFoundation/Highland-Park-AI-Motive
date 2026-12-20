@@ -1,6 +1,6 @@
 # Plan / progress — Dark Factory entry (Exposure track)
 
-Last updated: 18 Dec 2026. Authoritative sources:
+Last updated: 20 Dec 2026. Authoritative sources:
 `docs/BAND.md`, `docs/SCOPE.md`, `docs/QUALITY-GATES.md`, and the official
 kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
 
@@ -20,7 +20,7 @@ kickoff kit (`band-ai/starfield-buildathon-2026`, participant guide).
 
 ## Factory design (locked 14–15 Dec 2026)
 
-Six BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
+Five BAND Desktop seats, all on the OpenCode runtime, free OpenRouter models
 (1,000 requests/day account). Mandates in `mandates/` (genericity checker:
 0 findings). Every mandate carries the full responsibility matrix, quoted
 seat handles, and closure discipline (terminal status messages, duplicate
@@ -31,17 +31,18 @@ the dispute record.
 | Seat | Model | Owns |
 |---|---|---|
 | Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report; works in batches of 4–5 and hands only to DevOps |
-| Coordinator | `openrouter/prime-intellect/intellect-4:free` | Stage checklist and batching, testability gate, scope decisions, progress record, sign-off directive to Coder |
+| Coordinator | `openrouter/prime-intellect/intellect-4:free` | Stage checklist and batching, testability gate, scope decisions, progress and activity records, sign-off directive to Coder, hourly-tick chases (one chase, then a recorded blocker) |
 | Accountant | `openrouter/prime-intellect/intellect-4:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
 | DevOps | `openrouter/prime-intellect/intellect-4:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
 | Tester | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Validation: black-box UI/API acceptance on a Coordinator test order, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests; verdict to Coordinator only |
-| Timekeeper | `openrouter/nvidia/nemotron-3.5-lightning:free` (low effort) | Activity record, pending-handoff ages judged on last-three lookback context, capped chases (30/60m) and one contextual escalation; hourly local routine tick. Lightest model by design (shallowest mandate) |
 
 Decision rules: serialized one-way ring — Coder batch handoff → DevOps
 verdict → Coordinator test order → Tester verdict → Coordinator directive
 (continue or revisit) → Coder. Coder never messages Coordinator or Tester
 directly; status claims are not work; Accountant consult is a Coder
-side-channel; Timekeeper chases carry no new work. Coder follows consultant
+side-channel. Coordinator owns the activity record: an hourly local tick makes
+it run one bounded check and send one chase to a quiet seat (no new work), or
+record a blocker if still quiet next tick. Coder follows consultant
 recommendations by default or records a reason in-room. DevOps verdicts are
 binary (no deferred or build-level pass), and a stage closes only on DevOps
 PASS plus Tester PASS at the same revision, confirmed in a Coordinator
@@ -52,12 +53,13 @@ directive. In the submitted run no seat asks the human anything after dispatch.
 ### Done
 
 - [x] Repo, scope/plan/gates docs, BAND deep dive as mandatory first read.
-- [x] Six generic mandates recorded (`coordinator`, `accountant`, `devops`,
-      `coder`, `tester`, `timekeeper`) with Harness/Model/Effort headers,
-      quoted seat handles, responsibility matrix, lookback and
-      closure-discipline sections; `tools/check_mandate.py` reports 0 findings.
-      Ring serialized (18 Dec): Coder batch → DevOps → Coordinator → Tester →
-      Coordinator directive → Coder.
+- [x] Five generic mandates recorded (`coordinator`, `accountant`, `devops`,
+      `coder`, `tester`) with Harness/Model/Effort headers, quoted seat
+      handles, responsibility matrix, lookback and closure-discipline
+      sections; `tools/check_mandate.py` reports 0 findings. Ring serialized
+      (18 Dec): Coder batch → DevOps → Coordinator → Tester → Coordinator
+      directive → Coder. Trimmed to under 800 words each on 20 Dec; Timekeeper
+      retired (Coordinator owns activity record and tick chases).
 - [x] Quality gates adapted into the DevOps mandate
       (`docs/QUALITY-GATES.md` remains the dev-side reference).
 - [x] OpenCode 1.19.6 installed; OpenRouter provider connected; model
@@ -84,9 +86,8 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       capability probe passed (Coder create/compile/run/commit, DevOps
       independent PASS verdict).
 - [x] Probe 2 passed after fixes: lookback dispute resolution, Exa-backed
-      Accountant costing with citations, silent Timekeeper ticks, loop-breaker
-      closure discipline (mutual closure ping-pong eliminated), bounded
-      tick-evidence gathering.
+      Accountant costing with citations, loop-breaker closure discipline
+      (mutual closure ping-pong eliminated), bounded tick-evidence gathering.
 - [x] All three repos pushed: dev, private toy rehearsal, public submission
       (`Highland-Park-AI-Motive-Submission`).
 
@@ -98,7 +99,7 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       a non-git working copy, Coordinator messaged DevOps, and the PORT
       default spec line (8080) was delivered as 8088 and PASSed anyway.
       Tester never woke: no message ever mentioned `@Tester`, and jamd shows
-      only coder/devops/coordinator waking. Hardening applied to all six
+      only coder/devops/coordinator waking. Hardening applied to all
       mandates: mandatory test order after any DevOps PASS with observable
       criteria (final batch always ordered), literal Tester PASS required for
       closure ("N/A / effectively pass" forbidden), no DevOps→Coder messages
@@ -119,7 +120,7 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       `5b3e2fa` drifted the cited revision; DevOps/Coordinator ran a ~20-msg
       "confirmed standing down" acknowledgement loop with Coder posting
       `[silence — end turn]` to @DevOps and a Coder→Coordinator status note.
-      Fixes applied: 1st-build wiped clean (no archive); all six mandates
+      Fixes applied: 1st-build wiped clean (no archive); all mandates
       get stricter closure discipline (standing-down/acknowledgement never
       sent and never answered; end turn with no outgoing message/tool call;
       no `[silence]` placeholders; Coder silent after final report);
@@ -140,13 +141,13 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       upstream 429 — retry-sensitive). Mandates restructured the same day
       for role clarity and to remove contradictions: Coder hands a staged
       candidate and DevOps owns baseline/commit/revision; drift check scoped
-      to stage-folder files (Timekeeper lookback commits are not drift);
+      to stage-folder files (lookback or evidence commits are not drift);
       NOT-TESTABLE is a defined Tester verdict the Coordinator handles;
       context requests are an explicit Coordinator message; every seat's
       closure target is its own; batch floor has a final-batch exception;
-      Timekeeper escalation recommends chase or recorded blocker only and
-      Coder carries it as a blocked item; provider-failure retry rule stays
-      Accountant-only for now.
+      stalled handoffs are handled by Coordinator chases (one chase, then a
+      recorded blocker) and Coder carries the blocked item; provider-failure
+      retry rule stays Accountant-only for now.
 - [ ] Rate-limit workaround (20 Dec): BAND exposes no per-agent rate limit or
       tool-call pause, and its ACP client abandons a turn on OpenCode's
       `provider.rate-limit` (429) error. Added local OpenCode plugin
@@ -158,6 +159,15 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       OpenAI endpoint: 4 consecutive 429s recovered (3 s then 6 s retries),
       and a tool-call round trip spaced the two model requests 3.03 s apart.
       `opencode plugin list` in `1st-build` shows `rate-limit-guard`.
+- [ ] Five-seat lean ring (20 Dec): Timekeeper retired — Coordinator owns the
+      activity record and the hourly tick (one bounded check, one chase to a
+      quiet seat, then a recorded blocker). All five mandates trimmed under
+      800 words and de-duplicated; Coordinator loop gates made explicit for
+      DevOps BLOCKED, non-observable items, Tester FAIL/SCOPE GAP/NOT-TESTABLE.
+      `tools/sync_mandates.py` now prunes stale mandates and plugins from
+      working copies. Operator: disable the old `timekeeper-tick` routine,
+      create a 60-minute routine mentioning only `@Coordinator`, remove
+      `@Timekeeper` from the room, restart the five seats.
 - [ ] Toy stages 1–4 in a fresh room with final mandates pasted into seat
       Instructions: DevOps runs harness checks per stage, revision posted in
       room, `room.json` downloaded, `harness check` clean. Record bench
@@ -165,8 +175,8 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       the submission `FACTORY.md`.
 - [ ] Submitted run: fresh room (result repo already prepared/pushed,
       seat memory empty), seat working directories switched to
-      `K:\band-work\result`, hourly tick routine re-pointed and disabled
-      after the final report. Dispatch per stage with the complete spec;
+      `K:\band-work\result`, hourly Coordinator tick routine enabled before
+      dispatch and disabled after the final report. Dispatch per stage with the complete spec;
       open each spec only at its stage; freeze each folder once the next
       spec opens; final isolated (`--mode isolated`) harness run per stage
       by DevOps.
@@ -185,13 +195,13 @@ Starfield $1,000/$600/$400 = $3,500 total. Rubric mapping:
 
 | Criterion | Weight | Our evidence / gap |
 |---|---|---|
-| Factory | 25% | Generic mandates (checker 0, quoted handles, no track vocab); reusable via submission `FACTORY.md` (still to complete) incl. measured costs/time from lookbacks + Timekeeper summaries; catches/recovery shown in toy (501 baseline → claimed stages, loop-breaker fix) |
+| Factory | 25% | Generic mandates (checker 0, quoted handles, no track vocab); reusable via submission `FACTORY.md` (still to complete) incl. measured costs/time from lookbacks + Coordinator activity records; catches/recovery shown in toy (501 baseline → claimed stages, loop-breaker fix) |
 | Exposure score | 30% | Held quarters per stage folder; stages 3–4 = 70% of this criterion. Gap: no stage built yet; sample-quarter tuning belongs in toy/practice, never by writing to shipped tests |
-| Agent Teamwork | 25% | Distributed work across 6 seats, serialized one-way ring with gated handoffs, DevOps rejections change code, lookback disputes quoted, unbroken git history, no steering after dispatch. Gap: delivery-time span starts at submitted room creation — create it only when ready to dispatch stage 1 |
+| Agent Teamwork | 25% | Distributed work across 5 seats, serialized one-way ring with gated handoffs, DevOps rejections change code, lookback disputes quoted, unbroken git history, no steering after dispatch. Gap: delivery-time span starts at submitted room creation — create it only when ready to dispatch stage 1 |
 | App | 20% | Stage-2 dashboard states + maintainable code (DevOps 300-line/SRP gates). Gap: no service exists until toy/submitted runs |
 
-Gates: (1) six Desktop seat identities (Tester seat still to create) + named
-mandates with Harness/Model lines — five of six ready; (2) reciprocal
+Gates: (1) five Desktop seat identities (all five created) + named
+mandates with Harness/Model lines; (2) reciprocal
 `@handle` exchange in submitted room log — must occur in the fresh submitted
 room; (3) `stage-1/` clean-
 container start via `RUN.md` — pending first build; (4) generic mandates +
@@ -200,8 +210,8 @@ spec-built code — checker clean, dispatch discipline holds the line.
 ## Risks
 
 - Free-model behaviour at task scale is still only probe-proven (Ultra turns
-  observed at 6–7 minutes; a silent Timekeeper tick once cost 32 tool calls,
-  now bounded by the tail-reads rule). The toy stages decide whether
+  observed at 6–7 minutes; a silent tick once cost 32 tool calls, now bounded
+  to one check per tick). The toy stages decide whether
   mandates or scope need adjustment before the submitted run.
 - Hourly tick latency: a provider-dead seat is detected within ~1 hour by
   design; acceptable, but a stage that stalls repeatedly may justify

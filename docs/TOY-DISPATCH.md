@@ -27,24 +27,27 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
 
 ## Pre-dispatch checklist (every bench, before any `@Coder` dispatch)
 
-1. Restart the six seats on the latest mandates (Tester included). Before
+1. Restart the five seats on the latest mandates (Tester included). Before
    dispatch, run `python tools/sync_mandates.py --check` from
    `K:\Highland Park AI-motive`: it must report `0 failed`. If it reports
-   drift or a missing copy, run `python tools/sync_mandates.py` and re-check.
-   The sync also carries `tools/plugins/rate-limit-guard.ts` into
-   `.opencode/plugins/`; confirm `opencode plugin list` in the working copy
-   shows `rate-limit-guard`.
+   drift, a missing copy, or a `STALE` file, run
+   `python tools/sync_mandates.py` and re-check. The sync also carries
+   `tools/plugins/rate-limit-guard.ts` into `.opencode/plugins/` and prunes
+   retired mandates; confirm `opencode plugin list` in the working copy shows
+   `rate-limit-guard`.
 2. Confirm the working copy is clean: no leftover `stage-N/`, `lookback/`,
    caches, or `.git` inside `1st-build` — DevOps initialises the repository
    at the working-copy root itself.
-3. Paste the handle-exchange message mentioning all six seats:
-   `@Coder @Coordinator @Accountant @DevOps @Tester @Timekeeper Handles
+3. Confirm the 60-minute Coordinator tick routine is enabled (posts a message
+   mentioning only `@Coordinator`); disable it after the final stage report.
+4. Paste the handle-exchange message mentioning all five seats:
+   `@Coder @Coordinator @Accountant @DevOps @Tester Handles
    exchanged - rehearsal room. Mandates current. Ring one-way: Coder batch ->
    DevOps verdict -> Coordinator test order -> Tester verdict -> Coordinator
    directive -> Coder. No steering after dispatch.`
-4. Confirm **Tester wakes** (appears/reacts in the room log). If it does not,
+5. Confirm **Tester wakes** (appears/reacts in the room log). If it does not,
    that is a seat failure: record it and do not dispatch through it.
-5. Then dispatch. Send nothing after dispatch until the Coder posts its final
+6. Then dispatch. Send nothing after dispatch until the Coder posts its final
    stage report.
 
 ## How to dispatch stage 1
@@ -72,8 +75,8 @@ listening port default is 8088, not 8080.
 How to work:
 - Work the spec in batches of four to five checklist items. Freeze each
   batch and hand it to @DevOps with the complete requirements repeated,
-  the items done with expected result and check, the staged files and
-  candidate revision, start instructions, and the checks you ran with exit
+  the items done with expected result and check, the frozen candidate and
+  changed files, start instructions, and the checks you ran with exit
   codes. @DevOps writes/runs the unit checks, runs the service prototype in
   an isolated container, runs the event harness itself, commits the reviewed
   batch on PASS, and sends its verdict to @Coordinator.

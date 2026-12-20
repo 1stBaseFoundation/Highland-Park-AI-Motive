@@ -1,19 +1,19 @@
 # Highland Park AI Motive — Dark Factory
 
-A six-seat BAND Desktop dark factory built for the
+A five-seat BAND Desktop dark factory built for the
 [Starfield Labs × BAND Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon)
 (14–21 Dec 2026). The band — **Coder** (lead implementer), **Coordinator**
-(planning/progress/sign-off gate), **Accountant** (costing + web research),
-**DevOps** (verification/tests), **Tester** (validation/UI+API acceptance),
-and **Timekeeper** (activity watchdog) — plans, hands
+(planning/progress/sign-off gate and activity owner), **Accountant**
+(costing + web research), **DevOps** (verification/tests), and **Tester**
+(validation/UI+API acceptance) — plans, hands
 off, and independently checks its own work in a BAND room, then builds the
 **Exposure** service (fleet software vs security advisories, daily patch
 plan) with no human steering during the submitted run.
 
-All seats run the OpenCode runtime in BAND Desktop on free OpenRouter
-Nemotron 3.5 Super VL for Coder/Tester, Nemotron 3.5 Lightning for Timekeeper,
-Intellect 4 for Coordinator/Accountant/DevOps after the Ultra free endpoint
-went degraded on 20 Dec). Every mandate is generic — task detail lives only in
+All seats run the OpenCode runtime in BAND Desktop on free OpenRouter models
+(Nemotron 3.5 Super VL for Coder/Tester, Intellect 4 for
+Coordinator/Accountant/DevOps after the Ultra free endpoint went degraded on
+20 Dec). Every mandate is generic — task detail lives only in
 the dispatched spec — and every seat carries the full responsibility matrix
 plus a write-exclusive, append-only lookback history as the dispute record.
 
@@ -25,15 +25,20 @@ plus a write-exclusive, append-only lookback history as the dispute record.
 | [Highland-Park-AI-Motive-Submission](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive-Submission) | **The submitted repo** (public): mandates, room log, `stage-1/`…`stage-4/` built by the band |
 | [Highland-Park-AI-Motive-Toy](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive-Toy) | Private unscored toy rehearsal repo |
 
-## Status (15 Dec 2026)
+## Status (20 Dec 2026)
 
 - [x] BAND mechanics documented (`docs/BAND.md` — read first, see `AGENTS.md`)
 - [x] Scope, scoring, gates, kick-off facts (`docs/SCOPE.md`, `docs/PLAN.md`)
-- [x] Five generic mandates + responsibility matrix + lookback system;
-      genericity checker at 0 findings
+- [x] Five generic mandates (each under 800 words) + responsibility matrix +
+      lookback system; genericity checker at 0 findings
 - [x] Docker running; event harness environment built (WSL2); compose smoke OK
 - [x] Five Desktop seats created and probed: capability probe, dispute
-      resolution, Exa-backed costing, silent ticks, loop-breaker closure
+      resolution, Exa-backed costing, loop-breaker closure
+- [x] Rate-limit guard plugin (`tools/plugins/rate-limit-guard.ts`) synced to
+      every working copy: per-session 3–4 s pacing, retry backoff, HTTP 429
+      guard
+- [x] Timekeeper retired: Coordinator owns the activity record and the hourly
+      tick chase (one chase, then a recorded blocker)
 - [ ] Toy stages 1–4 rehearsal and `harness check` clean on the toy repo
 - [ ] Submitted run: fresh room, Exposure stages dispatched in order
 - [ ] Submission package: `room.json`, `usage.json`, video, presentation
@@ -53,8 +58,9 @@ Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
    Coordinator orders **Tester** when the items-so-far can be observed and
    waits for its black-box UI/API acceptance verdict; Coordinator then sends
    Coder one continue or revisit directive. **Accountant** prices genuine
-   forks on a Coder side-channel; **Timekeeper** (hourly local routine tick)
-   chases stalled handoffs outside the ring.
+   forks on a Coder side-channel. Coordinator also owns the activity record:
+   an hourly local routine tick wakes it to send a quiet seat one chase
+   (carrying no new work), or record a blocker if still quiet next tick.
 3. Each stage folder is a complete clean-container service (`Dockerfile` +
    `RUN.md`), claimed only when its cumulative harness suites pass — and
    frozen once the next spec opens.
@@ -72,9 +78,9 @@ folder or image; no MCP browser server is attached. See
 ```
 AGENTS.md    mandatory read order for agents (BAND.md first)
 FACTORY.md   factory description (seats, handoffs, gates, reuse, costs)
-docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TESTER.md · TOY-DISPATCH.md · TIMEKEEPER-ROUTINE.md
-mandates/    coordinator · accountant · devops · coder · tester · timekeeper (generic, task detail excluded)
-tools/       check_mandate.py (mandate genericity gate) · sync_mandates.py (mandate copy/verify gate)
+docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TESTER.md · TOY-DISPATCH.md
+mandates/    coordinator · accountant · devops · coder · tester (generic, task detail excluded)
+tools/       check_mandate.py (mandate genericity gate) · sync_mandates.py (mandate/plugin copy, verify, prune gate) · plugins/rate-limit-guard.ts
 agents/      legacy SDK rehearsal seats (offline only; submitted seats are Desktop-owned)
 examples/    demo-app/ (rehearsal placeholder, not the submitted app)
 docker-compose.yaml  local demo smoke stack (see docs/DOCKER.md)

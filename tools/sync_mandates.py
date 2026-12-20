@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Sync factory mandates into the working copies and prove they match.
 
-The dev repository is the single source of truth for the seat mandates and
-the toy runbook. The toy rehearsal, submission and bench working copies each
-carry a copy so the seats can read them from their own working directory.
-Manual copying has already caused a stale-copy bench, so this tool copies the
-files and then verifies byte-for-byte equality by SHA-256.
+The dev repository is the single source of truth for the seat mandates, the
+toy runbook and the runtime plugins. The toy rehearsal, submission and bench
+working copies each carry a copy so the seats can read them from their own
+working directory. Manual copying has already caused a stale-copy bench, so
+this tool copies the files, verifies byte-for-byte equality by SHA-256, and
+prunes files in the managed directories that the source no longer owns.
 
 Standard library only.
 
@@ -39,6 +40,14 @@ DEFAULT_DESTS: tuple[str, ...] = (
     "result",
     "1st-build",
 )
+
+# Directories whose contents are owned by this tool: a file there that is no
+# longer in the source is stale (for example a retired seat mandate) and is
+# pruned so a working copy never keeps a deleted role.
+MANAGED_DIRS: dict[Path, str] = {
+    Path(MANDATES_DIR): "*.md",
+    PLUGINS_TARGET: "*.ts",
+}
 
 # The submission repository does not carry the practice runbook.
 NO_RUNBOOK_DESTS: frozenset[str] = frozenset({"result"})
@@ -108,6 +117,21 @@ def copies_for(copies: list[Copy], destination: Path) -> list[Copy]:
     return copies
 
 
+def stale_targets(destination: Path, copies: list[Copy]) -> list[Path]:
+    """Return managed files in a destination that no source copy owns."""
+    expected = {copy.target for copy in copies_for(copies, destination)}
+    stale: list[Path] = []
+    for directory, pattern in MANAGED_DIRS.items():
+        folder = destination / directory
+        if not folder.is_dir():
+            continue
+        for path in sorted(folder.glob(pattern)):
+            relative = directory / path.name
+            if relative not in expected:
+                stale.append(relative)
+    return stale
+
+
 def check(destination: Path, copies: list[Copy]) -> list[Result]:
     """Compare each source with its copy without writing anything."""
     results: list[Result] = []
@@ -119,11 +143,15 @@ def check(destination: Path, copies: list[Copy]) -> list[Result]:
             results.append(Result(copy.label, destination, "MATCH"))
         else:
             results.append(Result(copy.label, destination, "DIFFER"))
+    results.extend(
+        Result(relative.as_posix(), destination, "STALE")
+        for relative in stale_targets(destination, copies)
+    )
     return results
 
 
 def sync(destination: Path, copies: list[Copy]) -> list[Result]:
-    """Copy each source into the destination, then verify the copy."""
+    """Copy each source into the destination, verify, and prune stale files."""
     results: list[Result] = []
     for copy in copies_for(copies, destination):
         target = destination / copy.target
@@ -131,6 +159,9 @@ def sync(destination: Path, copies: list[Copy]) -> list[Result]:
         shutil.copyfile(copy.source, target)
         status = "COPIED" if sha256(copy.source) == sha256(target) else "COPY-FAILED"
         results.append(Result(copy.label, destination, status))
+    for relative in stale_targets(destination, copies):
+        (destination / relative).unlink()
+        results.append(Result(relative.as_posix(), destination, "PRUNED"))
     return results
 
 
@@ -190,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
     failures = [
         result
         for result in results
-        if result.status not in {"MATCH", "COPIED"}
+        if result.status not in {"MATCH", "COPIED", "PRUNED"}
     ]
     width = max((len(result.label) for result in results), default=0)
     for result in results:
