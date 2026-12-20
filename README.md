@@ -73,7 +73,7 @@ AGENTS.md    mandatory read order for agents (BAND.md first)
 FACTORY.md   factory description (seats, handoffs, gates, reuse, costs)
 docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TESTER.md · TOY-DISPATCH.md · TIMEKEEPER-ROUTINE.md
 mandates/    coordinator · accountant · devops · coder · tester · timekeeper (generic, task detail excluded)
-tools/       check_mandate.py (mandate genericity gate)
+tools/       check_mandate.py (mandate genericity gate) · sync_mandates.py (mandate copy/verify gate)
 agents/      legacy SDK rehearsal seats (offline only; submitted seats are Desktop-owned)
 examples/    demo-app/ (rehearsal placeholder, not the submitted app)
 docker-compose.yaml  local demo smoke stack (see docs/DOCKER.md)

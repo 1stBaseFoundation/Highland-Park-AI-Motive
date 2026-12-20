@@ -21,6 +21,9 @@
 - **Mandates stay generic.** No task detail (endpoints, field names, error
   codes, project/task names) in `mandates/` — task detail lives in the job
   posted to the BAND room. Run `tools/check_mandate.py` before committing.
+  Edit mandates only in this repository; working copies are synced with
+  `python tools/sync_mandates.py` and verified with `--check` before a run.
+  Never edit a copied mandate in a working copy.
 - **Handoffs carry full context.** A BAND recipient only sees messages that
   mention it; never rely on shared room history reaching a seat.
 - **Secrets never enter git or a room.** `agent_config.yaml` and `.env*` are

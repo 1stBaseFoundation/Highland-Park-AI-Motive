@@ -25,7 +25,10 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
 
 ## Pre-dispatch checklist (every bench, before any `@Coder` dispatch)
 
-1. Restart the six seats on the latest mandates (Tester included).
+1. Restart the six seats on the latest mandates (Tester included). Before
+   dispatch, run `python tools/sync_mandates.py --check` from
+   `K:\Highland Park AI-motive`: it must report `0 failed`. If it reports
+   drift or a missing copy, run `python tools/sync_mandates.py` and re-check.
 2. Confirm the working copy is clean: no leftover `stage-N/`, `lookback/`,
    caches, or `.git` inside `1st-build` — DevOps initialises the repository
    at the working-copy root itself.
