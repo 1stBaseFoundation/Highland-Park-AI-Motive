@@ -16,9 +16,9 @@ recipient needs, and the protocol below lives in the mandates.
 | Seat | Model (OpenCode via OpenRouter, `:free`) | Owns |
 |---|---|---|
 | Coder (lead) | Nemotron 3.5 Super VL | Stage outcome, integration, decisions, implementation, final report |
-| Coordinator | Nemotron 3 Ultra | Per-round exists-check, stage checklist and batching, testability gate, scope decisions, progress record, one-way sign-off directive |
-| Accountant | Nemotron 3 Ultra | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
-| DevOps | Nemotron 3 Ultra | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
+| Coordinator | Intellect 4 | Per-round exists-check, stage checklist and batching, testability gate, scope decisions, progress record, one-way sign-off directive |
+| Accountant | Intellect 4 | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
+| DevOps | Intellect 4 | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
 | Tester | Nemotron 3.5 Super VL | Validation: black-box UI/API automation against acceptance criteria, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests |
 | Timekeeper | Nemotron 3.5 Lightning (low) | Activity record; pending-handoff ages judged on last-three lookback context; capped chases and one contextual escalation; hourly local routine tick. Lightest model by design — ticks are bounded mechanical checks over lookback tails |
 

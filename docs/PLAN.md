@@ -31,9 +31,9 @@ the dispute record.
 | Seat | Model | Owns |
 |---|---|---|
 | Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report; works in batches of 4–5 and hands only to DevOps |
-| Coordinator | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Stage checklist and batching, testability gate, scope decisions, progress record, sign-off directive to Coder |
-| Accountant | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
-| DevOps | `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
+| Coordinator | `openrouter/prime-intellect/intellect-4:free` | Stage checklist and batching, testability gate, scope decisions, progress record, sign-off directive to Coder |
+| Accountant | `openrouter/prime-intellect/intellect-4:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
+| DevOps | `openrouter/prime-intellect/intellect-4:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
 | Tester | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Validation: black-box UI/API acceptance on a Coordinator test order, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests; verdict to Coordinator only |
 | Timekeeper | `openrouter/nvidia/nemotron-3.5-lightning:free` (low effort) | Activity record, pending-handoff ages judged on last-three lookback context, capped chases (30/60m) and one contextual escalation; hourly local routine tick. Lightest model by design (shallowest mandate) |
 
@@ -130,6 +130,23 @@ directive. In the submitted run no seat asks the human anything after dispatch.
       Coder writes only deliverable into stage folder and never runs
       `git init`. Next: fresh toy stage 1 dispatch in clean `1st-build`
       (`docs/TOY-DISPATCH.md`), default port 8088 per operator.
+- [ ] Round-2b bench (20 Dec, clean `1st-build`): Coder woke on the dispatch,
+      built `stage-1` locally and posted the batch handoff to `@DevOps` at
+      09:55. The ring stalled at DevOps: `nemotron-3-ultra-550b-a55b:free`
+      returned upstream 400 (`NVIDIA: DEGRADED function cannot be invoked`)
+      on Coordinator and DevOps turns, so the seats woke and died silently.
+      Swapped Coordinator/Accountant/DevOps to
+      `openrouter/prime-intellect/intellect-4:free` (probe: 1/7 OK, 6/7
+      upstream 429 — retry-sensitive). Mandates restructured the same day
+      for role clarity and to remove contradictions: Coder hands a staged
+      candidate and DevOps owns baseline/commit/revision; drift check scoped
+      to stage-folder files (Timekeeper lookback commits are not drift);
+      NOT-TESTABLE is a defined Tester verdict the Coordinator handles;
+      context requests are an explicit Coordinator message; every seat's
+      closure target is its own; batch floor has a final-batch exception;
+      Timekeeper escalation recommends chase or recorded blocker only and
+      Coder carries it as a blocked item; provider-failure retry rule stays
+      Accountant-only for now.
 - [ ] Toy stages 1–4 in a fresh room with final mandates pasted into seat
       Instructions: DevOps runs harness checks per stage, revision posted in
       room, `room.json` downloaded, `harness check` clean. Record bench

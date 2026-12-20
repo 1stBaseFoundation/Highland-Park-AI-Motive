@@ -11,8 +11,9 @@ off, and independently checks its own work in a BAND room, then builds the
 plan) with no human steering during the submitted run.
 
 All seats run the OpenCode runtime in BAND Desktop on free OpenRouter
-Nemotron models (Ultra for Coordinator/Accountant/DevOps, 3.5
-Super VL for Coder/Tester, 3.5 Lightning for Timekeeper). Every mandate is generic — task detail lives only in
+Nemotron 3.5 Super VL for Coder/Tester, Nemotron 3.5 Lightning for Timekeeper,
+Intellect 4 for Coordinator/Accountant/DevOps after the Ultra free endpoint
+went degraded on 20 Dec). Every mandate is generic — task detail lives only in
 the dispatched spec — and every seat carries the full responsibility matrix
 plus a write-exclusive, append-only lookback history as the dispute record.
 
