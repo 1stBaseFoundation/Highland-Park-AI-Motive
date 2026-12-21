@@ -183,6 +183,14 @@ ACP client adapter page, and the bundled Desktop user guide
   are terminal settle instructions, because per-tool errors just become
   retry fuel for a cheap model (~35 blocked attempts in one loop, 21 Dec).
 
+- **Over-narration loops (observed 21 Dec, stage-2 closure):** seats
+  announced their own silence ("ended silently", "nothing owed") in final
+  text, which BAND posts as a reply — waking the other seat, which
+  announced back. Farewell text is a message. Fix: settlement-first
+  (`jam_runtime jam_no_reply`, empty final text), template-only
+  verdicts/closure, terminal-state rule after CLOSED/final report, and
+  the same farewell ban in every mandate.
+
 ## Implications for this factory (decided 12 Dec 2026)
 
 - **Read BAND first, then plan.** This file is the mandatory pre-read
