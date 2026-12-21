@@ -31,9 +31,9 @@ the dispute record.
 | Seat | Model | Owns |
 |---|---|---|
 | Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report; works in batches of 4–5 and hands only to DevOps |
-| Coordinator | `openrouter/prime-intellect/intellect-4:free` | Stage checklist and batching, testability gate, scope decisions, progress and activity records, sign-off directive to Coder, hourly-tick chases (one chase, then a recorded blocker) |
-| Accountant | `openrouter/prime-intellect/intellect-4:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
-| DevOps | `openrouter/prime-intellect/intellect-4:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
+| Coordinator | `openrouter/nvidia/nemotron-3.5-lightning:free` | Stage checklist and batching, testability gate, scope decisions, progress and activity records, sign-off directive to Coder, hourly-tick chases (one chase, then a recorded blocker) |
+| Accountant | `openrouter/nvidia/nemotron-3.5-lightning:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
+| DevOps | `openrouter/nvidia/nemotron-3.5-lightning:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
 | Tester | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Validation: black-box UI/API acceptance on a Coordinator test order, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests; verdict to Coordinator only |
 
 Decision rules: serialized one-way ring — Coder batch handoff → DevOps

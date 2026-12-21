@@ -16,9 +16,9 @@ recipient needs, and the protocol below lives in the mandates.
 | Seat | Model (OpenCode via OpenRouter, `:free`) | Owns |
 |---|---|---|
 | Coder (lead) | Nemotron 3.5 Super VL | Stage outcome, integration, decisions, implementation, final report |
-| Coordinator | Intellect 4 | Stage checklist and batching, testability gate, scope decisions, progress and activity records, one-way sign-off directive, hourly-tick chases (one chase, then a recorded blocker) |
-| Accountant | Intellect 4 | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
-| DevOps | Intellect 4 | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
+| Coordinator | Nemotron 3.5 Lightning | Stage checklist and batching, testability gate, scope decisions, progress and activity records, one-way sign-off directive, hourly-tick chases (one chase, then a recorded blocker) |
+| Accountant | Nemotron 3.5 Lightning | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
+| DevOps | Nemotron 3.5 Lightning | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
 | Tester | Nemotron 3.5 Super VL | Validation: black-box UI/API automation against acceptance criteria, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests |
 
 ```mermaid
@@ -147,7 +147,7 @@ also needs host Playwright with Chromium (see `docs/TESTER.md`).
 
 ## Status
 
-- Five mandates recorded (each under 800 words) and genericity-clean;
+- Five mandates recorded (each ≤400 words, lean structured format) and genericity-clean;
   Desktop/OpenCode provider path verified live; test room seat exchange
   verified. Timekeeper seat retired 20 Dec: Coordinator owns the activity
   record and the hourly tick chases.
