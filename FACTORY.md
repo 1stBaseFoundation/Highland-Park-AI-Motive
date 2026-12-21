@@ -129,6 +129,14 @@ also needs host Playwright with Chromium (see `docs/TESTER.md`).
   is not lost. Added after BAND's ACP client abandoned turns on
   `provider.rate-limit` (HTTP 429); BAND exposes no per-agent rate limit or
   tool-call pause setting.
+- **Coordinator guard** (`tools/plugins/coordinator-guard.ts`): a local
+  OpenCode plugin, synced the same way. It identifies the Coordinator session
+  by its mandate marker in the system prompt and hard-blocks `write`/`edit`
+  (except its own lookback file) and non-read-only `shell` at the tool
+  boundary, logging detections and blocks to
+  `.opencode/coordinator-guard.log`. Added 21 Dec after a rehydrated,
+  misconfigured Coordinator session ignored its mandate and wrote stage
+  code: prompt-only constraints on a cheap free model are not enforcement.
 - Everything else is Python standard library (demo service, mandate checker,
   protocol helpers). Models: free OpenRouter Nemotron variants listed above
   on a 1,000/day account; measured spend/time is reported per run. Local-model

@@ -32,9 +32,12 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
    `K:\Highland Park AI-motive`: it must report `0 failed`. If it reports
    drift, a missing copy, or a `STALE` file, run
    `python tools/sync_mandates.py` and re-check. The sync also carries
-   `tools/plugins/rate-limit-guard.ts` into `.opencode/plugins/` and prunes
-   retired mandates; confirm `opencode plugin list` in the working copy shows
-   `rate-limit-guard`.
+   `tools/plugins/rate-limit-guard.ts` and `tools/plugins/coordinator-guard.ts`
+   into `.opencode/plugins/` and prunes retired mandates; confirm
+   `opencode plugin list` in the working copy shows both. After restarting
+   the seats, the first Coordinator turn should leave a `detected` line in
+   `.opencode/coordinator-guard.log`; if a Coordinator turn instead writes
+   build files, the guard did not identify the session — stop and report.
 2. Confirm the working copy is clean: no leftover `stage-N/`, `lookback/`,
    caches, or `.git` inside `1st-build` — DevOps initialises the repository
    at the working-copy root itself.

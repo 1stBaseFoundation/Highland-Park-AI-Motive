@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.sync_mandates import check, collect_sources, main, sync
+from tools.sync_mandates import REPO_ROOT, check, collect_sources, main, sync
 
 
 def build_source(tmp_path: Path) -> Path:
@@ -104,6 +104,12 @@ def test_sync_prunes_retired_mandates_and_plugins(tmp_path: Path) -> None:
     assert not (dest / ".opencode" / "plugins" / "old.ts").exists()
     assert (dest / "notes.md").read_text(encoding="utf-8") == "keep me\n"
     assert {result.status for result in check(dest, copies)} == {"MATCH"}
+
+
+def test_collect_sources_includes_runtime_plugins() -> None:
+    labels = {copy.label for copy in collect_sources(REPO_ROOT)}
+    assert "tools/plugins/rate-limit-guard.ts" in labels
+    assert "tools/plugins/coordinator-guard.ts" in labels
 
 
 def test_main_check_returns_zero_when_copies_match(tmp_path: Path) -> None:
