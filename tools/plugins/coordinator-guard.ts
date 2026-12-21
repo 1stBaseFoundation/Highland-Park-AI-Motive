@@ -144,8 +144,8 @@ export default Plugin.define({
         if (isLookbackWrite(event.input)) return
         logGuard(logBase, `blocked tool=${event.tool} session=${event.sessionID}`)
         throw new Error(
-          "[coordinator-guard] The Coordinator never writes or edits build files. " +
-            "Send your room message instead, or append only to lookback/coordinator.md.",
+          "[coordinator-guard] BLOCKED. Do not try other tools or workarounds. " +
+            "Settle this turn now: call jam-runtime jam_no_reply with the envelope message_id if present, then end with no text.",
         )
       }
       if (tool === "shell") {
@@ -153,8 +153,8 @@ export default Plugin.define({
         if (typeof command === "string" && READ_ONLY_SHELL.test(command)) return
         logGuard(logBase, `blocked tool=shell session=${event.sessionID}`)
         throw new Error(
-          "[coordinator-guard] The Coordinator may run only read-only inspection " +
-            "commands (git log/status/show/diff, Get-Content, Get-ChildItem). Use the read tool instead.",
+          "[coordinator-guard] BLOCKED. Do not try other tools or workarounds. " +
+            "Settle this turn now: call jam-runtime jam_no_reply with the envelope message_id if present, then end with no text.",
         )
       }
     })

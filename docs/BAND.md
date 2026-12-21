@@ -172,6 +172,16 @@ ACP client adapter page, and the bundled Desktop user guide
   silence/tool rules with BAND's own wording (silent completion below) and
   runtime plugins must not assume mandate text is visible in the system
   prompt — identify sessions from logged delivery evidence.
+- **Session restore failure reseeds full shared history.** Owned runtimes
+  stop after the idle timeout (default 600s; factory raised to **7200s**
+  on 21 Dec, with the tick routine also doubled). When the provider
+  session cannot be restored, BAND seeds a fresh session with quoted room
+  history and plan — mention-gating collapses at that point and old specs
+  read as live tasks. Avoid Reset runtime (each reset reseeds a 47k+
+  token briefing). Mandates must state quoted history is background only
+  (Coordinator mandate, 21 Dec), and the coordinator guard's block errors
+  are terminal settle instructions, because per-tool errors just become
+  retry fuel for a cheap model (~35 blocked attempts in one loop, 21 Dec).
 
 ## Implications for this factory (decided 12 Dec 2026)
 
