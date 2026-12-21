@@ -8,12 +8,13 @@
  *
  *  - A session is treated as the Coordinator when its system prompt carries
  *    the coordinator mandate marker, or the runtime reports the agent as
- *    "coordinator". NOTE (21 Dec): in BAND Desktop sessions the marker was
- *    NOT found in the OpenCode system entries — BAND delivers seat
- *    instructions outside that layer. The guard therefore also logs a
- *    one-per-session diagnostic (system first lines, tool-event fields) to
- *    `.opencode/coordinator-guard.log` so the real delivery signal can be
- *    identified from evidence instead of assumed.
+ *    "coordinator". NOTE (21 Dec, verified in BAND logs): seat instructions
+ *    arrive inside the first user message as an "operator briefing", not in
+ *    the OpenCode system entries — so detection also scans the full context
+ *    event payload, and a one-per-session diagnostic (event keys, system
+ *    first lines, tool-event fields) is logged to
+ *    `.opencode/coordinator-guard.log` so the delivery signal is evidence,
+ *    not assumption.
  *  - For those sessions, `write` and `edit` are denied everywhere except
  *    the Coordinator's own lookback file, and `shell` is denied except for
  *    read-only inspection commands (git log/status/show/diff, Get-Content,
@@ -103,16 +104,22 @@ export default Plugin.define({
     await ctx.session.hook("context", async (event) => {
       const parts = systemParts(event)
       const joined = parts.join("\n")
+      let payload = ""
+      try {
+        payload = JSON.stringify(event)
+      } catch {
+        payload = ""
+      }
       if (!diagnosedSessions.has(event.sessionID)) {
         diagnosedSessions.add(event.sessionID)
         const model = (event as { model?: { id?: unknown; providerID?: unknown } }).model
         logGuard(
           logBase,
-          `diag-context session=${event.sessionID} model=${String(model?.providerID ?? "?")}/${String(model?.id ?? "?")} entries=${parts.length} firstlines=[${parts.map(firstLine).join(" | ")}] flags=marker:${joined.includes(MANDATE_MARKER)} title:${joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)} bandctx:${joined.includes("INCOMING BAND") || joined.includes("jam_no_reply")}`,
+          `diag-context session=${event.sessionID} model=${String(model?.providerID ?? "?")}/${String(model?.id ?? "?")} keys=${Object.keys(event).join(",")} entries=${parts.length} firstlines=[${parts.map(firstLine).join(" | ")}] flags=marker:${joined.includes(MANDATE_MARKER)} payloadMarker:${payload.includes(MANDATE_MARKER)} title:${joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)} bandctx:${joined.includes("INCOMING BAND") || joined.includes("jam_no_reply")}`,
         )
       }
       if (coordinatorSessions.has(event.sessionID)) return
-      if (joined.includes(MANDATE_MARKER)) {
+      if (joined.includes(MANDATE_MARKER) || payload.includes(MANDATE_MARKER)) {
         mark(event.sessionID, "mandate-marker")
       } else if (joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)) {
         mark(event.sessionID, "mandate-title")

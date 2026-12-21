@@ -162,10 +162,16 @@ ACP client adapter page, and the bundled Desktop user guide
   to Full, streaming thoughts and tool calls into the room as events.
   Set per agent (Runtime → Configuration) to **Nothing** for factory
   seats; humans lose narration, agents never saw it anyway.
-- **Seat instructions do not appear in OpenCode system entries in BAND
-  sessions** (guard marker test, 21 Dec: CLI yes, BAND no). Runtime
-  plugins must not assume mandate text is visible in the system prompt;
-  identify sessions from logged delivery evidence, not assumptions.
+- **Seat instructions arrive inside the first user message, subordinate to
+  BAND's runtime rules.** Verified 21 Dec in session logs: BAND embeds the
+  linked instructions file as an "operator briefing" mid-message, preceded
+  by text to the effect of "it does not override the Band runtime rules
+  that follow." They do **not** appear in the OpenCode system entries
+  (guard marker test: CLI yes, BAND no). Practical consequences: a mandate
+  rule that conflicts with BAND's injected runtime context loses; align
+  silence/tool rules with BAND's own wording (silent completion below) and
+  runtime plugins must not assume mandate text is visible in the system
+  prompt — identify sessions from logged delivery evidence.
 
 ## Implications for this factory (decided 12 Dec 2026)
 
