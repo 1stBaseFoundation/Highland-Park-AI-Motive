@@ -156,3 +156,12 @@ also needs host Playwright with Chromium (see `docs/TESTER.md`).
 - Pending: bench round on the five-seat ring with the rate-limit guard and
   new mandates, toy rehearsal, submitted run. See `docs/PLAN.md` for the live
   checklist.
+- Measured usage (OpenCode seats do not appear in harness `usage.json`,
+  which reads Claude Code/Codex logs only — 0 sessions counted there;
+  totals below are from the local OpenCode session store for the
+  `1st-build` bench working copy, 21 Dec): Nemotron Ultra free 260,551
+  input / 10,386 output tokens (40 sessions, pre-21-Dec seats); Lightning
+  free 160,020 / 4,918 (13 sessions); Intellect-4 free 70,985 / 7,032
+  (19 sessions); Super VL free 12,476 / 8 recorded (41 sessions incl.
+  zero-token probes). All free-tier: $0 spend; the binding constraint was
+  the 1,000/day free request ceiling, hit during benching on 21 Dec.

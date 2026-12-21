@@ -41,8 +41,9 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
 2. Confirm the working copy is clean: no leftover `stage-N/`, `lookback/`,
    caches, or `.git` inside `1st-build` — DevOps initialises the repository
    at the working-copy root itself.
-3. Confirm the 60-minute Coordinator tick routine is enabled (posts a message
-   mentioning only `@Coordinator`); disable it after the final stage report.
+3. Confirm the Coordinator tick routine is enabled at the operator-set
+   interval (posts a message mentioning only `@Coordinator`; idle-stop
+   raised to 7200s on 21 Dec); disable it after the final stage report.
 4. Paste the handle-exchange message mentioning all five seats:
    `@Coder @Coordinator @Accountant @DevOps @Tester Handles
    exchanged - rehearsal room. Mandates current. Ring one-way: Coder batch ->

@@ -60,7 +60,7 @@ Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
    stage (both PASSes at one revision); Coordinator confirms CLOSED or
    returns a revisit. **Accountant** prices genuine
    forks on a Coder side-channel. Coordinator also owns the activity record:
-   an hourly local routine tick wakes it to send a quiet seat one chase
+   an operator-scheduled local routine tick wakes it to send a quiet seat one chase
    (carrying no new work), or record a blocker if still quiet next tick.
 3. Each stage folder is a complete clean-container service (`Dockerfile` +
    `RUN.md`), claimed only when its cumulative harness suites pass — and
@@ -74,6 +74,25 @@ stdlib HTTP — a factory-host tool like Docker, never shipped in a stage
 folder or image; no MCP browser server is attached. See
 [`docs/TESTER.md`](docs/TESTER.md) and [`FACTORY.md`](FACTORY.md).
 
+## Dependencies & reuse
+
+- **Service**: Python standard library only; no pip dependencies, no
+  outbound network at run time.
+- **Factory host**: BAND Desktop + CLI (rooms, mention routing); OpenCode
+  runtime for all five seats; Docker (isolated verification and the event
+  harness); host-installed Playwright/Chromium for the Tester's UI checks
+  only — never shipped in a stage folder or image, no MCP browser server.
+- **Accountant research**: Exa MCP server (official documentation and
+  release sources only, cited in lookback).
+- **Local OpenCode plugins**: `rate-limit-guard` (429 pacing/retry) and
+  `coordinator-guard` (tool-boundary seat limits), synced into every
+  working copy by `tools/sync_mandates.py`.
+- **Models**: free OpenRouter Nemotron 3.5 Super VL (Coder/Tester/
+  Coordinator) and Lightning (Accountant/DevOps).
+- **Reused by the factory**: the BAND Python SDK in the legacy offline
+  rehearsal seats only (`agents/`); the submitted seats are Desktop-owned
+  OpenCode. See the reuse statement in [`FACTORY.md`](FACTORY.md).
+
 ## Repository layout (this repo)
 
 ```
@@ -81,7 +100,7 @@ AGENTS.md    mandatory read order for agents (BAND.md first)
 FACTORY.md   factory description (seats, handoffs, gates, reuse, costs)
 docs/        BAND.md · SCOPE.md · PLAN.md · QUALITY-GATES.md · DOCKER.md · TESTER.md · TOY-DISPATCH.md
 mandates/    coordinator · accountant · devops · coder · tester (generic, task detail excluded)
-tools/       check_mandate.py (mandate genericity gate) · sync_mandates.py (mandate/plugin copy, verify, prune gate) · plugins/rate-limit-guard.ts
+tools/       check_mandate.py (mandate genericity gate) · sync_mandates.py (mandate/plugin copy, verify, prune gate) · plugins/rate-limit-guard.ts · plugins/coordinator-guard.ts
 agents/      legacy SDK rehearsal seats (offline only; submitted seats are Desktop-owned)
 examples/    demo-app/ (rehearsal placeholder, not the submitted app)
 docker-compose.yaml  local demo smoke stack (see docs/DOCKER.md)
