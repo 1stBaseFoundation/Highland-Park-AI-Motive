@@ -11,8 +11,8 @@ off, and independently checks its own work in a BAND room, then builds the
 plan) with no human steering during the submitted run.
 
 All seats run the OpenCode runtime in BAND Desktop on free OpenRouter models
-(Nemotron 3.5 Super VL for Coder/Tester, Nemotron 3.5 Lightning for
-Coordinator/Accountant/DevOps; both free families after the Ultra and
+(Nemotron 3.5 Super VL for Coder/Tester/Coordinator, Nemotron 3.5 Lightning for
+Accountant/DevOps; both free families after the Ultra and
 Intellect-4 free endpoints degraded around 20–21 Dec). Every mandate is generic — task detail lives only in
 the dispatched spec — and every seat carries the full responsibility matrix
 plus a write-exclusive, append-only lookback history as the dispute record.
@@ -52,12 +52,13 @@ Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
 
 1. The driver dispatches one stage spec into the room, mentioning only the
    **Coder** (lead). Nothing goes to the band between dispatches.
-2. Work runs one-way in a serialized ring: **Coder** hands batches of 4–5
+2. Work runs one-way in a flattened ring: **Coder** hands batches of 4–5
    checklist items to **DevOps** (static/unit/isolated harness/artifact
-   launch verification + commit); DevOps verdicts to **Coordinator**;
-   Coordinator orders **Tester** when the items-so-far can be observed and
-   waits for its black-box UI/API acceptance verdict; Coordinator then sends
-   Coder one continue or revisit directive. **Accountant** prices genuine
+   launch verification + commit); DevOps returns BLOCKED to Coder or
+   forwards its PASS to **Tester** for black-box UI/API acceptance; Tester
+   verdicts to Coder. Coder sends **Coordinator** one closure packet per
+   stage (both PASSes at one revision); Coordinator confirms CLOSED or
+   returns a revisit. **Accountant** prices genuine
    forks on a Coder side-channel. Coordinator also owns the activity record:
    an hourly local routine tick wakes it to send a quiet seat one chase
    (carrying no new work), or record a blocker if still quiet next tick.

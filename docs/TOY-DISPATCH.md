@@ -46,8 +46,9 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
 4. Paste the handle-exchange message mentioning all five seats:
    `@Coder @Coordinator @Accountant @DevOps @Tester Handles
    exchanged - rehearsal room. Mandates current. Ring one-way: Coder batch ->
-   DevOps verdict -> Coordinator test order -> Tester verdict -> Coordinator
-   directive -> Coder. No steering after dispatch.`
+   DevOps verdict (BLOCKED to Coder, PASS to Tester) -> Tester verdict ->
+   Coder. Coordinator only on closure packet + tick. Mentions only when that
+   seat must act. No steering after dispatch.`
 5. Confirm **Tester wakes** (appears/reacts in the room log). If it does not,
    that is a seat failure: record it and do not dispatch through it.
 6. Then dispatch. Send nothing after dispatch until the Coder posts its final

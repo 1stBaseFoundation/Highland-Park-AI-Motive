@@ -16,7 +16,7 @@ recipient needs, and the protocol below lives in the mandates.
 | Seat | Model (OpenCode via OpenRouter, `:free`) | Owns |
 |---|---|---|
 | Coder (lead) | Nemotron 3.5 Super VL | Stage outcome, integration, decisions, implementation, final report |
-| Coordinator | Nemotron 3.5 Lightning | Stage checklist and batching, testability gate, scope decisions, progress and activity records, one-way sign-off directive, hourly-tick chases (one chase, then a recorded blocker) |
+| Coordinator | Nemotron 3.5 Super VL | Stage closure gate (packet quoting both PASSes at one revision → CLOSED confirm or revisit), records, hourly-tick chases (one chase, then a recorded blocker) |
 | Accountant | Nemotron 3.5 Lightning | Fork costing: cost, blast radius, reversibility, single-responsibility fit, bench evidence, web research (Exa MCP) for external facts |
 | DevOps | Nemotron 3.5 Lightning | Static checks, unit/edge tests, isolated prototype + harness verdicts, clean-extraction artifact launch, cleanup, refactors, 300-line limit, modularity, final committed state |
 | Tester | Nemotron 3.5 Super VL | Validation: black-box UI/API automation against acceptance criteria, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests |
@@ -25,22 +25,25 @@ recipient needs, and the protocol below lives in the mandates.
 flowchart LR
     H[Human dispatch] --> C[Coder / lead]
     C -->|batch of 4-5 items: frozen candidate + checks| D[DevOps]
-    D -->|PASS or BLOCKED + revision| CO[Coordinator]
-    CO -->|test order when items-so-far testable| TE[Tester]
-    TE -->|PASS / FAIL findings / SCOPE GAP| CO
-    CO -->|continue / revisit directive + next batch| C
+    D -->|BLOCKED| C
+    D -->|PASS + revision + test order content| TE[Tester]
+    TE -->|PASS / FAIL findings / SCOPE GAP| C
+    C -->|closure packet: both PASSes quoted at one revision| CO[Coordinator]
+    CO -->|CLOSED confirm or revisit| C
     C <-->|fork consult side-channel| A[Accountant]
     R[Hourly routine tick] --> CO
     CO -->|one chase to the quiet seat| C
-    C -->|final report after sign-off| H
+    C -->|final report after CLOSED| H
 ```
 
-Rules that keep the room judgeable: the loop is serialized one-way — Coder
-hands only to DevOps (batches of four to five checklist items, or a blocked
-item), DevOps verdicts only to Coordinator, Coordinator orders Tester only
-when the items done so far can be observed and waits for the verdict, then
-sends Coder one continue or revisit directive. Coder never messages
-Coordinator or Tester directly; status claims are not work. Accountant is a
+Rules that keep the room judgeable: the per-batch loop is flattened one-way —
+Coder hands only to DevOps (batches of four to five checklist items, or a
+blocked item); DevOps returns BLOCKED to Coder or forwards its PASS (with
+revision and test-order content) to Tester; Tester verdicts only to Coder.
+Coder sends Coordinator one closure packet per stage (both literal PASSes at
+one revision); Coordinator confirms CLOSED or returns a revisit. Mentions
+are escalations: a seat writes @Handle only when that seat must act, never
+in passing prose. Status claims are not work. Accountant is a
 Coder-Accountant side-channel. Coordinator owns the activity record: on a
 scheduled tick it runs one bounded check and, if the seat owing the next ring
 message has been quiet a full interval, sends that seat one chase restating
@@ -49,9 +52,8 @@ item and stops. Recommendations are followed by default or the deviation is
 recorded with its reason; DevOps PASS requires its own isolated run of the
 committed revision, never the Coder's summary, and verdicts are binary with
 no deferred or build-level pass; a stage closes only on a DevOps PASS and a
-Tester PASS at the same revision, confirmed in a Coordinator directive; every
-seat names the other seats' ownership in its mandate (`## Who owns what`) and
-passes work it does not own instead of doing it. After dispatch, no seat asks
+Tester PASS at the same revision, confirmed in a Coordinator CLOSED message.
+Every seat passes work it does not own instead of doing it. After dispatch, no seat asks
 the human for input, approval, or decisions; blockers are recorded as the
 stage outcome.
 

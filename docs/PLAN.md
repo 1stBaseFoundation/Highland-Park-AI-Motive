@@ -31,22 +31,23 @@ the dispute record.
 | Seat | Model | Owns |
 |---|---|---|
 | Coder (lead) | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage outcome, integration, decisions, implementation, final report; works in batches of 4–5 and hands only to DevOps |
-| Coordinator | `openrouter/nvidia/nemotron-3.5-lightning:free` | Stage checklist and batching, testability gate, scope decisions, progress and activity records, sign-off directive to Coder, hourly-tick chases (one chase, then a recorded blocker) |
+| Coordinator | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Stage closure gate (packet with both PASSes at one revision → CLOSED confirm), checklist/activity records, hourly-tick chases (one chase, then a recorded blocker) |
 | Accountant | `openrouter/nvidia/nemotron-3.5-lightning:free` | Fork costing: request/time, blast radius, reversibility, single-responsibility fit, bench evidence, Exa web research for external facts (bounded backoff 30s/120s/300s); Coder side-channel only |
-| DevOps | `openrouter/nvidia/nemotron-3.5-lightning:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; verdict to Coordinator only |
-| Tester | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Validation: black-box UI/API acceptance on a Coordinator test order, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests; verdict to Coordinator only |
+| DevOps | `openrouter/nvidia/nemotron-3.5-lightning:free` | Verification: quality gates (static, tests it writes, isolated sandbox, harness verdicts, artifact launch), cleanup, refactors, 300-line limit, modularity, final committed state; BLOCKED to Coder, PASS forwarded to Tester |
+| Tester | `openrouter/nvidia/nemotron-3.5-super-vl:free` | Validation: black-box UI/API acceptance on a DevOps PASS forward, edge/boundary and stated non-functional checks, findings with severity, scope-gap reports, defect retests; verdict to Coder only |
 
-Decision rules: serialized one-way ring — Coder batch handoff → DevOps
-verdict → Coordinator test order → Tester verdict → Coordinator directive
-(continue or revisit) → Coder. Coder never messages Coordinator or Tester
-directly; status claims are not work; Accountant consult is a Coder
+Decision rules: flattened one-way ring — Coder batch handoff → DevOps
+verdict (BLOCKED to Coder, PASS forwarded to Tester) → Tester verdict →
+Coder. Coder sends Coordinator one closure packet per stage (both literal
+PASSes at one revision); Coordinator confirms CLOSED or returns a revisit.
+Status claims are not work; Accountant consult is a Coder
 side-channel. Coordinator owns the activity record: an hourly local tick makes
 it run one bounded check and send one chase to a quiet seat (no new work), or
 record a blocker if still quiet next tick. Coder follows consultant
 recommendations by default or records a reason in-room. DevOps verdicts are
 binary (no deferred or build-level pass), and a stage closes only on DevOps
-PASS plus Tester PASS at the same revision, confirmed in a Coordinator
-directive. In the submitted run no seat asks the human anything after dispatch.
+PASS plus Tester PASS at the same revision, confirmed by Coordinator CLOSED.
+In the submitted run no seat asks the human anything after dispatch.
 
 ## Progress
 
