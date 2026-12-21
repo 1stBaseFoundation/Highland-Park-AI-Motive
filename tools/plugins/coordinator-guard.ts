@@ -8,7 +8,12 @@
  *
  *  - A session is treated as the Coordinator when its system prompt carries
  *    the coordinator mandate marker, or the runtime reports the agent as
- *    "coordinator".
+ *    "coordinator". NOTE (21 Dec): in BAND Desktop sessions the marker was
+ *    NOT found in the OpenCode system entries — BAND delivers seat
+ *    instructions outside that layer. The guard therefore also logs a
+ *    one-per-session diagnostic (system first lines, tool-event fields) to
+ *    `.opencode/coordinator-guard.log` so the real delivery signal can be
+ *    identified from evidence instead of assumed.
  *  - For those sessions, `write` and `edit` are denied everywhere except
  *    the Coordinator's own lookback file, and `shell` is denied except for
  *    read-only inspection commands (git log/status/show/diff, Get-Content,
@@ -23,6 +28,7 @@ import { appendFileSync, mkdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 
 const MANDATE_MARKER = "YOU ARE THE COORDINATOR"
+const MANDATE_TITLE_FRAGMENT = "ring's gate"
 const LOOKBACK_SUFFIX = "lookback/coordinator.md"
 const LOG_RELATIVE = join(".opencode", "coordinator-guard.log")
 
@@ -39,15 +45,26 @@ function logGuard(baseDirectory: string, message: string): void {
   }
 }
 
-function systemText(event: unknown): string {
+function systemParts(event: unknown): string[] {
   const system = (event as { system?: unknown }).system
-  if (!Array.isArray(system)) return ""
-  return system
-    .map((part) => {
-      const text = (part as { text?: unknown }).text
-      return typeof text === "string" ? text : ""
-    })
-    .join("\n")
+  if (!Array.isArray(system)) return []
+  return system.map((part) => {
+    const text = (part as { text?: unknown }).text
+    return typeof text === "string" ? text : ""
+  })
+}
+
+function firstLine(text: string): string {
+  return text.split("\n")[0].slice(0, 100).replaceAll("|", "/")
+}
+
+function summarizeInfo(info: unknown): string {
+  if (info === undefined || info === null) return "none"
+  try {
+    return JSON.stringify(info).slice(0, 200)
+  } catch {
+    return "unserializable"
+  }
 }
 
 function isLookbackWrite(input: unknown): boolean {
@@ -65,6 +82,15 @@ export default Plugin.define({
     const logBase = typeof baseDirectory === "string" ? baseDirectory : process.cwd()
     const coordinatorSessions = new Set<string>()
     const loggedSessions = new Set<string>()
+    const diagnosedSessions = new Set<string>()
+    const toolDiagnosedSessions = new Set<string>()
+
+    logGuard(
+      logBase,
+      `setup location=${logBase} agentKeys=${Object.keys(
+        (ctx as unknown as { agent?: object }).agent ?? {},
+      ).join(",")}`,
+    )
 
     function mark(sessionID: string, reason: string): void {
       coordinatorSessions.add(sessionID)
@@ -75,13 +101,32 @@ export default Plugin.define({
     }
 
     await ctx.session.hook("context", async (event) => {
+      const parts = systemParts(event)
+      const joined = parts.join("\n")
+      if (!diagnosedSessions.has(event.sessionID)) {
+        diagnosedSessions.add(event.sessionID)
+        const model = (event as { model?: { id?: unknown; providerID?: unknown } }).model
+        logGuard(
+          logBase,
+          `diag-context session=${event.sessionID} model=${String(model?.providerID ?? "?")}/${String(model?.id ?? "?")} entries=${parts.length} firstlines=[${parts.map(firstLine).join(" | ")}] flags=marker:${joined.includes(MANDATE_MARKER)} title:${joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)} bandctx:${joined.includes("INCOMING BAND") || joined.includes("jam_no_reply")}`,
+        )
+      }
       if (coordinatorSessions.has(event.sessionID)) return
-      if (systemText(event).includes(MANDATE_MARKER)) {
+      if (joined.includes(MANDATE_MARKER)) {
         mark(event.sessionID, "mandate-marker")
+      } else if (joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)) {
+        mark(event.sessionID, "mandate-title")
       }
     })
 
     await ctx.tool.hook("execute.before", async (event) => {
+      if (!toolDiagnosedSessions.has(event.sessionID)) {
+        toolDiagnosedSessions.add(event.sessionID)
+        logGuard(
+          logBase,
+          `diag-tool session=${event.sessionID} agent=${event.agent} tool=${event.tool} info=${summarizeInfo((event as { info?: unknown }).info)}`,
+        )
+      }
       if (event.agent.toLowerCase() === "coordinator") {
         mark(event.sessionID, "agent-name")
       }

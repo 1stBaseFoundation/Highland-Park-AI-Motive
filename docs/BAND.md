@@ -123,6 +123,50 @@ access. (Memories are Enterprise-only; skip on Free.)
     and org-shared agents without a contact request. Fine for a solo factory;
     know it before adding anything you didn't create.
 
+## Instruction delivery and replies (Desktop owned OpenCode) — verified 21 Dec 2026
+
+Added after a Coordinator seat ignored its mandate across repeated
+mentions. Docs checked: `docs.band.ai` Band Desktop / Agents pages, the
+ACP client adapter page, and the bundled Desktop user guide
+(`%LOCALAPPDATA%\Band\user-guide.md`); local evidence from
+`band agent instructions show`, the daemon log, and session stores.
+
+- **Seat instructions are a linked file, re-read at room-session start.**
+  The Instructions field applies to owned OpenCode runtimes. A linked
+  `.md` is read again each time the agent starts in a room; in a room it
+  is already in, use **Reset runtime** (agent page → Sessions tab → room
+  ⋮ menu) to reload instructions without clearing the conversation — a
+  plain restart may keep the old seeded conversation. Verify with
+  `band agent instructions show --as <owner/handle> --reveal`.
+  Current links: Coder/Coordinator → dev-repo `mandates/*.md`;
+  Accountant/DevOps/Tester → `toy-result` copies (sync keeps them equal;
+  normalize when convenient).
+- **Desktop reply mechanics differ from the SDK ACP adapter.** Here the
+  agent's final answer text is posted as its room reply. (The SDK
+  `ACPClientAdapter` instead requires `band_send_message` /
+  `band_no_reply` tool calls and drops plain text to a thought event.)
+  Do not transfer reply rules between the two paths.
+- **Silent completion is the no-reply mechanism.** Desktop's injected
+  context: for a receipt or message needing no reply, finish the turn
+  without emitting an assistant message; Band marks it processed. No
+  placeholder text. A `jam_no_reply` tool exists in the daemon
+  (`jam-runtime` MCP) but was unavailable in one OpenCode session on
+  20 Dec — rely on the no-text finish, not the tool.
+- **Every mention triggers a full turn** on a cheap free model, including
+  greetings and resent specs. Mandates must state the zero-text,
+  zero-tool-call silent finish for messages owed no reply; anything less
+  (e.g. inviting a lookback append) keeps the turn alive and invites
+  exploration loops. Observed 21 Dec: `@coordinator hello` → minutes of
+  reasoning, ~22k input tokens, no reply.
+- **Thought/tool spam is the Room activity feed.** Owned runtimes default
+  to Full, streaming thoughts and tool calls into the room as events.
+  Set per agent (Runtime → Configuration) to **Nothing** for factory
+  seats; humans lose narration, agents never saw it anyway.
+- **Seat instructions do not appear in OpenCode system entries in BAND
+  sessions** (guard marker test, 21 Dec: CLI yes, BAND no). Runtime
+  plugins must not assume mandate text is visible in the system prompt;
+  identify sessions from logged delivery evidence, not assumptions.
+
 ## Implications for this factory (decided 12 Dec 2026)
 
 - **Read BAND first, then plan.** This file is the mandatory pre-read
