@@ -2,8 +2,8 @@
 
 A five-seat BAND Desktop dark factory built for the
 [Starfield Labs × BAND Dark Factory Hackathon](https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon)
-(14–21 Dec 2026). The band — **Coder** (lead implementer), **Coordinator**
-(planning/progress/sign-off gate and activity owner), **Accountant**
+(14–22 Dec 2026, deadline extended 24h). The band — **Coder** (lead implementer), **Coordinator**
+(planning/progress/sign-off gate), **Accountant**
 (costing + web research), **DevOps** (verification/tests), and **Tester**
 (validation/UI+API acceptance) — plans, hands
 off, and independently checks its own work in a BAND room, then builds the
@@ -25,11 +25,11 @@ plus a write-exclusive, append-only lookback history as the dispute record.
 | [Highland-Park-AI-Motive-Submission](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive-Submission) | **The submitted repo** (public): mandates, room log, `stage-1/`…`stage-4/` built by the band |
 | [Highland-Park-AI-Motive-Toy](https://github.com/1stBaseFoundation/Highland-Park-AI-Motive-Toy) | Private unscored toy rehearsal repo |
 
-## Status (20 Dec 2026)
+## Status (22 Dec 2026)
 
 - [x] BAND mechanics documented (`docs/BAND.md` — read first, see `AGENTS.md`)
 - [x] Scope, scoring, gates, kick-off facts (`docs/SCOPE.md`, `docs/PLAN.md`)
-- [x] Five generic mandates (each under 800 words) + responsibility matrix +
+- [x] Five generic mandates (each ≤400 words, lean structured format) +
       lookback system; genericity checker at 0 findings
 - [x] Docker running; event harness environment built (WSL2); compose smoke OK
 - [x] Five Desktop seats created and probed: capability probe, dispute
@@ -37,12 +37,25 @@ plus a write-exclusive, append-only lookback history as the dispute record.
 - [x] Rate-limit guard plugin (`tools/plugins/rate-limit-guard.ts`) synced to
       every working copy: per-session 3–4 s pacing, retry backoff, HTTP 429
       guard
-- [x] Timekeeper retired: Coordinator owns the activity record and the hourly
-      tick chase (one chase, then a recorded blocker)
-- [ ] Toy stages 1–4 rehearsal and `harness check` clean on the toy repo
-- [ ] Submitted run: fresh room, Exposure stages dispatched in order
-- [ ] Submission package: `room.json`, `usage.json`, video, presentation
-      before **21 Dec 18:00 CET**
+- [x] Timekeeper retired: Coder owns the tick check (one chase to a quiet
+      seat, otherwise silent settlement)
+- [x] Toy stages 1–4 rehearsal complete in the bench room (DevOps isolated
+      verification + Tester black-box PASS per stage; final revision
+      `e57fe7d2`)
+- [x] Exposure Stage 1 lap closed in the Exposure room (DevOps PASS +
+      Tester PASS at revision `7bdc45fc`)
+- [x] Submission package assembled: `room.json`, `usage.json`,
+      `PRESENTATION.pdf`, `FACTORY.md` (deadline extended to 22 Dec 18:00 CET)
+
+### Exposure to-do
+
+- [ ] Exposure Stage 2: dispatch `spec/stage-2.md` to `@Coder` only; lap to
+      closure (DevOps PASS + Tester PASS at one revision → packet → CLOSED)
+- [ ] Exposure Stage 3: dispatch `spec/stage-3.md` only after Stage 2 closes
+- [ ] Exposure Stage 4: dispatch `spec/stage-4.md` only after Stage 3 closes
+- [ ] `harness check` clean (console full-session `room.json` re-export to
+      resolve the Desktop `Unknown`-sender Gate 1 failure)
+- [ ] Final isolated stage runs (`harness run`), credential scan, submit
 
 Scoring: Factory 25% · Exposure score 30% · Agent Teamwork 25% · App 20%.
 Prizes: $3,500 pool (BAND $750/$500/$250; Starfield $1,000/$600/$400).
