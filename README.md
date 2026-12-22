@@ -59,9 +59,10 @@ Full detail in [`docs/SCOPE.md`](docs/SCOPE.md).
    verdicts to Coder. Coder sends **Coordinator** one closure packet per
    stage (both PASSes at one revision); Coordinator confirms CLOSED or
    returns a revisit. **Accountant** prices genuine
-   forks on a Coder side-channel. Coordinator also owns the activity record:
-   an operator-scheduled local routine tick wakes it to send a quiet seat one chase
-   (carrying no new work), or record a blocker if still quiet next tick.
+   forks on a Coder side-channel. Coder also owns the tick: an
+   operator-scheduled local routine tick wakes it to compare outbound
+   handoffs against verdicts received and send one chase to a quiet seat
+   (carrying no new work), or settle silently when nothing is owed.
 3. Each stage folder is a complete clean-container service (`Dockerfile` +
    `RUN.md`), claimed only when its cumulative harness suites pass — and
    frozen once the next spec opens.

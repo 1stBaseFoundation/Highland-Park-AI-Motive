@@ -44,11 +44,12 @@ Coder sends Coordinator one closure packet per stage (both literal PASSes at
 one revision); Coordinator confirms CLOSED or returns a revisit. Mentions
 are escalations: a seat writes @Handle only when that seat must act, never
 in passing prose. Status claims are not work. Accountant is a
-Coder-Accountant side-channel. Coordinator owns the activity record: on a
-scheduled tick it runs one bounded check and, if the seat owing the next ring
-message has been quiet a full interval, sends that seat one chase restating
-the pending item (no new work); if still quiet next tick, it records a blocked
-item and stops. Recommendations are followed by default or the deviation is
+Coder-Accountant side-channel. Coder owns the tick: on an
+operator-scheduled routine tick it compares outbound handoffs against
+verdicts received and, if the seat owing the next ring message has been
+quiet a full interval, sends that seat one chase restating the pending
+item (no new work); a verdict already in, a busy seat, or nothing
+pending settles silently with no status text. Recommendations are followed by default or the deviation is
 recorded with its reason; DevOps PASS requires its own isolated run of the
 committed revision, never the Coder's summary, and verdicts are binary with
 no deferred or build-level pass; a stage closes only on a DevOps PASS and a

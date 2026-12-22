@@ -41,9 +41,10 @@ verdict (BLOCKED to Coder, PASS forwarded to Tester) → Tester verdict →
 Coder. Coder sends Coordinator one closure packet per stage (both literal
 PASSes at one revision); Coordinator confirms CLOSED or returns a revisit.
 Status claims are not work; Accountant consult is a Coder
-side-channel. Coordinator owns the activity record: an hourly local tick makes
-it run one bounded check and send one chase to a quiet seat (no new work), or
-record a blocker if still quiet next tick. Coder follows consultant
+side-channel. Coder owns the tick: an operator-scheduled routine wakes
+it to compare outbound handoffs against verdicts received, send one
+chase to a quiet seat (no new work), or settle silently when nothing is
+owed. Coder follows consultant
 recommendations by default or records a reason in-room. DevOps verdicts are
 binary (no deferred or build-level pass), and a stage closes only on DevOps
 PASS plus Tester PASS at the same revision, confirmed by Coordinator CLOSED.

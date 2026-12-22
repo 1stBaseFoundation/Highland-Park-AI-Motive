@@ -41,14 +41,14 @@ room. Seats' working directory points at `K:\band-work\1st-build`.
 2. Confirm the working copy is clean: no leftover `stage-N/`, `lookback/`,
    caches, or `.git` inside `1st-build` — DevOps initialises the repository
    at the working-copy root itself.
-3. Confirm the Coordinator tick routine is enabled at the operator-set
-   interval (posts a message mentioning only `@Coordinator`; idle-stop
+3. Confirm the Coder tick routine is enabled at the operator-set
+   interval (posts a message mentioning only `@Coder`; idle-stop
    raised to 7200s on 21 Dec); disable it after the final stage report.
 4. Paste the handle-exchange message mentioning all five seats:
    `@Coder @Coordinator @Accountant @DevOps @Tester Handles
    exchanged - rehearsal room. Mandates current. Ring one-way: Coder batch ->
    DevOps verdict (BLOCKED to Coder, PASS to Tester) -> Tester verdict ->
-   Coder. Coordinator only on closure packet + tick. Mentions only when that
+   Coder. Coordinator only on closure packet. Mentions only when that
    seat must act. No steering after dispatch.`
 5. Confirm **Tester wakes** (appears/reacts in the room log). If it does not,
    that is a seat failure: record it and do not dispatch through it.
