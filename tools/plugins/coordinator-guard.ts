@@ -6,15 +6,15 @@
  * burned ~200 requests on failing shell loops. A prompt alone cannot stop
  * that, so this plugin enforces the mandate at the tool boundary:
  *
- *  - A session is treated as the Coordinator when its system prompt carries
- *    the coordinator mandate marker, or the runtime reports the agent as
- *    "coordinator". NOTE (21 Dec, verified in BAND logs): seat instructions
- *    arrive inside the first user message as an "operator briefing", not in
- *    the OpenCode system entries — so detection also scans the full context
- *    event payload, and a one-per-session diagnostic (event keys, system
- *    first lines, tool-event fields) is logged to
- *    `.opencode/coordinator-guard.log` so the delivery signal is evidence,
- *    not assumption.
+ *  - A session is treated as the Coordinator when the mandate marker
+ *    appears in a system entry, or inside the seat's own first user
+ *    message (BAND's operator-briefing frame), or the runtime reports the
+ *    agent as "coordinator". The full payload is NEVER scanned: quoted
+ *    room history in another seat's context contains the Coordinator
+ *    briefing verbatim, and scanning it misidentified the Coder session
+ *    as Coordinator on 21 Dec, blocking all its writes for hours.
+ *    A one-per-session diagnostic (event keys, system first lines,
+ *    tool-event fields) is logged to `.opencode/coordinator-guard.log`.
  *  - For those sessions, `write` and `edit` are denied everywhere except
  *    the Coordinator's own lookback file, and `shell` is denied except for
  *    read-only inspection commands (git log/status/show/diff, Get-Content,
@@ -29,7 +29,8 @@ import { appendFileSync, mkdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 
 const MANDATE_MARKER = "YOU ARE THE COORDINATOR"
-const MANDATE_TITLE_FRAGMENT = "ring's gate"
+const BRIEFING_FRAME = "operator briefing"
+const FIRST_MESSAGE_WINDOW = 200_000
 const LOOKBACK_SUFFIX = "lookback/coordinator.md"
 const LOG_RELATIVE = join(".opencode", "coordinator-guard.log")
 
@@ -53,6 +54,24 @@ function systemParts(event: unknown): string[] {
     const text = (part as { text?: unknown }).text
     return typeof text === "string" ? text : ""
   })
+}
+
+function messageTexts(event: unknown): string[] {
+  const messages = (event as { messages?: unknown }).messages
+  if (!Array.isArray(messages)) return []
+  const texts: string[] = []
+  for (const message of messages) {
+    const content = (message as { content?: unknown }).content
+    if (typeof content === "string") {
+      texts.push(content)
+    } else if (Array.isArray(content)) {
+      for (const part of content) {
+        const text = (part as { text?: unknown }).text
+        if (typeof text === "string") texts.push(text)
+      }
+    }
+  }
+  return texts
 }
 
 function firstLine(text: string): string {
@@ -104,25 +123,24 @@ export default Plugin.define({
     await ctx.session.hook("context", async (event) => {
       const parts = systemParts(event)
       const joined = parts.join("\n")
-      let payload = ""
-      try {
-        payload = JSON.stringify(event)
-      } catch {
-        payload = ""
-      }
+      const firstMessage = messageTexts(event)[0] ?? ""
+      const briefingWindow = firstMessage.slice(0, FIRST_MESSAGE_WINDOW)
       if (!diagnosedSessions.has(event.sessionID)) {
         diagnosedSessions.add(event.sessionID)
         const model = (event as { model?: { id?: unknown; providerID?: unknown } }).model
         logGuard(
           logBase,
-          `diag-context session=${event.sessionID} model=${String(model?.providerID ?? "?")}/${String(model?.id ?? "?")} keys=${Object.keys(event).join(",")} entries=${parts.length} firstlines=[${parts.map(firstLine).join(" | ")}] flags=marker:${joined.includes(MANDATE_MARKER)} payloadMarker:${payload.includes(MANDATE_MARKER)} title:${joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)} bandctx:${joined.includes("INCOMING BAND") || joined.includes("jam_no_reply")}`,
+          `diag-context session=${event.sessionID} model=${String(model?.providerID ?? "?")}/${String(model?.id ?? "?")} keys=${Object.keys(event).join(",")} entries=${parts.length} firstlines=[${parts.map(firstLine).join(" | ")}] flags=marker:${joined.includes(MANDATE_MARKER)} firstMsgMarker:${briefingWindow.includes(MANDATE_MARKER)} briefingFrame:${briefingWindow.includes(BRIEFING_FRAME)} firstMsgLen=${firstMessage.length}`,
         )
       }
       if (coordinatorSessions.has(event.sessionID)) return
-      if (joined.includes(MANDATE_MARKER) || payload.includes(MANDATE_MARKER)) {
-        mark(event.sessionID, "mandate-marker")
-      } else if (joined.toLowerCase().includes(MANDATE_TITLE_FRAGMENT)) {
-        mark(event.sessionID, "mandate-title")
+      if (joined.includes(MANDATE_MARKER)) {
+        mark(event.sessionID, "mandate-marker-system")
+      } else if (
+        briefingWindow.includes(MANDATE_MARKER) &&
+        briefingWindow.includes(BRIEFING_FRAME)
+      ) {
+        mark(event.sessionID, "mandate-marker-briefing")
       }
     })
 
