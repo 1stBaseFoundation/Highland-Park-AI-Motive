@@ -156,9 +156,10 @@ also needs host Playwright with Chromium (see `docs/TESTER.md`).
   record and the hourly tick chases.
 - Pending: bench round on the five-seat ring with the rate-limit guard and
   new mandates, toy rehearsal, submitted run. See `docs/PLAN.md` for the live
-  checklist.
+  checklist. Coordinator owns stage closure and records; Coder owns the
+  tick check and one-chase rule; tick message goes to `@Coder` only.
 - Measured usage (OpenCode seats do not appear in harness `usage.json`,
-  which reads Claude Code/Codex logs only — 0 sessions counted there;
+  which reads Claude Code/Codex logs only - 0 sessions counted there;
   totals below are from the local OpenCode session store for the
   `1st-build` bench working copy, 21 Dec): Nemotron Ultra free 260,551
   input / 10,386 output tokens (40 sessions, pre-21-Dec seats); Lightning
@@ -166,3 +167,8 @@ also needs host Playwright with Chromium (see `docs/TESTER.md`).
   (19 sessions); Super VL free 12,476 / 8 recorded (41 sessions incl.
   zero-token probes). All free-tier: $0 spend; the binding constraint was
   the 1,000/day free request ceiling, hit during benching on 21 Dec.
+- Records: each seat appends its own `lookback/<seat>.md`; completed work
+  is cited by git revision hash + room message ID in every verdict/packet.
+- Platform issues (throttling bans, restart-uncleared queues, reseed
+  loops, reasoning-time gate) reported to Daniel Gal (BAND) on LinkedIn,
+  21–22 Dec; escalated to BAND engineering.
